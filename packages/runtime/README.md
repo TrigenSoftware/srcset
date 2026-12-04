@@ -3,7 +3,6 @@
 [![ESM-only package][package]][package-url]
 [![NPM version][npm]][npm-url]
 [![Node version][node]][node-url]
-[![Dependencies status][deps]][deps-url]
 [![Install size][size]][size-url]
 [![Build status][build]][build-url]
 [![Coverage status][coverage]][coverage-url]
@@ -17,10 +16,7 @@
 [node]: https://img.shields.io/node/v/%40srcset%2Fruntime.svg
 [node-url]: https://nodejs.org
 
-[deps]: https://img.shields.io/librariesio/release/npm/%40srcset%2Fruntime
-[deps-url]: https://libraries.io/npm/%40srcset%2Fruntime
-
-[size]: https://deno.bundlejs.com/badge?q=%40srcset%2Fruntime
+[size]: https://img.shields.io/bundlejs/size/%40srcset%2Fruntime
 [size-url]: https://bundlejs.com/?q=%40srcset%2Fruntime
 
 [build]: https://img.shields.io/github/actions/workflow/status/TrigenSoftware/srcset/tests.yml?branch=main
