@@ -387,7 +387,8 @@ describe('cli', () => {
         })
       } as unknown as SrcSetCliOptions)
 
-      await expect(readdir(cacheDir)).rejects.toThrow()
+      // The storage was never written to, so its directory does not exist.
+      await expect(readdir(cacheDir)).rejects.toThrow('ENOENT')
     })
 
     it('should throw on a source it cannot read', async () => {

@@ -69,6 +69,30 @@ function toModulePath(dir: string, sourcePath: string, format: SrcSetModuleForma
 }
 
 /**
+ * Read a source image and check that it decodes.
+ * @param file - Source image file path.
+ * @returns Source image.
+ */
+async function readSource(file: string) {
+  const source = {
+    path: resolve(file),
+    contents: await readFile(file)
+  }
+
+  // Rule matching reads an image it cannot decode as a miss, so without
+  // this the cli would silently skip a source it was pointed at.
+  try {
+    await getImageMetadata(source)
+  } catch (error) {
+    throw new Error(`Cannot read image "${file}": ${error instanceof Error ? error.message : String(error)}`, {
+      cause: error
+    })
+  }
+
+  return source
+}
+
+/**
  * Generate image variants for the matched source images
  * and write them to the destination directory.
  * @param options - Sources, destination, rules and generator options.
@@ -113,24 +137,6 @@ export async function run(options: SrcSetCliOptions) {
     if (verbose) {
       console.info(`${from} -> ${outputPath}`)
     }
-  }
-  const readSource = async (file: string) => {
-    const source = {
-      path: resolve(file),
-      contents: await readFile(file)
-    }
-
-    // Rule matching reads an image it cannot decode as a miss, so without
-    // this the cli would silently skip a source it was pointed at.
-    try {
-      await getImageMetadata(source)
-    } catch (error) {
-      throw new Error(`Cannot read image "${file}": ${error instanceof Error ? error.message : String(error)}`, {
-        cause: error
-      })
-    }
-
-    return source
   }
   const writeVariants = async (file: string, generator: SrcSetGenerator) => {
     const source = await readSource(file)

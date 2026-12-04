@@ -232,8 +232,8 @@ describe('preact', () => {
 
       render(
         <Image
-          alt='photo'
           className='hero'
+          alt='photo'
           imgRef={ref}
           src={createSrc('jpg', 640)}
         />

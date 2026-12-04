@@ -175,9 +175,9 @@ describe('react', () => {
       const refCallback = vi.fn(() => cleanup)
       const { unmount } = render(
         <Image
+          ref={refCallback}
           alt='photo'
           src={createSrc('jpg', 640)}
-          ref={refCallback}
         />
       )
 
@@ -211,9 +211,9 @@ describe('react', () => {
 
       render(
         <Image
-          alt='photo'
-          className='hero'
           ref={ref}
+          className='hero'
+          alt='photo'
           src={createSrc('jpg', 640)}
         />
       )
