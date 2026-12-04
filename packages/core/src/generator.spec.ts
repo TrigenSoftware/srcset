@@ -60,7 +60,7 @@ describe('core', () => {
         await expect(generateAll(generator, {
           path: '/images/image.bmp',
           contents: Buffer.from('not an image')
-        })).rejects.toThrow()
+        })).rejects.toThrow('Input buffer contains unsupported image format')
       })
 
       it('should throw error on unsupported requested format', async () => {

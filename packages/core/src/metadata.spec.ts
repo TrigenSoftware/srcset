@@ -64,7 +64,7 @@ describe('core', () => {
         await expect(getImageMetadata({
           path: '/file.txt',
           contents: Buffer.from('not an image')
-        })).rejects.toThrow()
+        })).rejects.toThrow('Input buffer contains unsupported image format')
       })
 
       it('should cache metadata by contents buffer', async () => {

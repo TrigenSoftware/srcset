@@ -52,6 +52,7 @@ export interface ImageProps extends Omit<ComponentProps<'img'>, 'src' | 'srcSet'
  * @param props - Image props.
  */
 export function Image({
+  ref,
   src,
   srcSet,
   placeholder,
@@ -63,7 +64,6 @@ export function Image({
   fetchPriority,
   style,
   onLoad,
-  ref,
   ...props
 }: ImageProps) {
   const [loaded, setLoaded] = useState(false)
