@@ -17,7 +17,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'srcset',
-      description: 'Highly customizable tools for generating responsive images: build-time generation, image proxy adapters and framework components - without vendor and server lock-in.',
+      description: 'Highly customizable tools for responsive images: build-time generation, image proxy adapters and framework components - without vendor and server lock-in.',
       favicon: '/favicon.svg',
       head: [
         {
@@ -66,8 +66,8 @@ export default defineConfig({
         {
           tag: 'meta',
           attrs: {
-            name: 'twitter:card',
-            content: 'summary_large_image'
+            property: 'og:image:alt',
+            content: 'srcset: a modular toolkit for responsive images'
           }
         },
         {
@@ -75,6 +75,13 @@ export default defineConfig({
           attrs: {
             name: 'twitter:image',
             content: 'https://srcset.js.org/og-image.jpg'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'twitter:image:alt',
+            content: 'srcset: a modular toolkit for responsive images'
           }
         },
         isProduction && {
@@ -95,6 +102,8 @@ export default defineConfig({
           }
         }
       ].filter(Boolean),
+      // Social cards of the pages: full titles and their own images in place of the site-wide one above
+      routeMiddleware: './src/route-data.ts',
       social: [
         {
           label: 'GitHub',
