@@ -62,7 +62,7 @@ Do not build `srcset` strings by hand. Grouping by mime type and ordering by for
 
 ### With the components
 
-`@srcset/react`, `@srcset/preact` and `@srcset/svelte` ship the same two components.
+`@srcset/react`, `@srcset/preact`, `@srcset/svelte` and `@srcset/nanoviews` ship the same two components.
 
 ```tsx
 import { Picture, Image } from '@srcset/react'
@@ -82,17 +82,19 @@ Rules that matter:
 - **`srcSet` goes to both.** `Picture` splits it into a `<source>` per format; `Image` narrows it to the format of `src` for the fallback `<img>`. Given only to `Picture`, the `<img>` is left with one fixed url, and a browser that falls through to it downloads the full sized file on a phone.
 - **`src` goes to `Image` only.** It selects the fallback format, supplies the `src` attribute, and gives the intrinsic `width`/`height` that hold the layout still. `Picture` has no `src` prop.
 - **`sizes` goes to both.** The `sizes` of an `<img>` does not apply to a selected `<source>`.
-- **`placeholder`** is shown as a background until the image loads, once per mount. For a new image source, remount: a `key` in React and Preact, a `{#key}` block in Svelte.
-- **`priority`** switches `loading="lazy"` to `eager` with `fetchpriority="high"`, for the one image that is the largest contentful paint. None of the three packages preloads, so it is safe inside a `Picture`; a real preload is a `<link rel="preload">` you add yourself, pointed at the format the browser will take.
+- **`placeholder`** is shown as a background until the image loads, once per mount. For a new image source, remount: a `key` in React and Preact, a `{#key}` block in Svelte, a `swap_` block in Nanoviews.
+- **`priority`** switches `loading="lazy"` to `eager` with `fetchpriority="high"`, for the one image that is the largest contentful paint. None of the packages preloads, so it is safe inside a `Picture`; a real preload is a `<link rel="preload">` you add yourself, pointed at the format the browser will take.
 - **`Image` alone**, without a `Picture`, is the right call when the rule generates one format: it still carries the widths.
 
 Per-framework differences:
 
-| | React | Preact | Svelte |
-| --- | --- | --- | --- |
-| Element ref | `ref` | `imgRef` | `bind:ref` |
-| Prop casing | `className`, `fetchPriority` | `class`, `fetchPriority` in JSX, `fetchpriority` in the DOM | `class`, `fetchpriority` |
-| `style` | object | object | string |
+| | React | Preact | Svelte | Nanoviews |
+| --- | --- | --- | --- | --- |
+| Element ref | `ref` | `imgRef` | `bind:ref` | `ref`, a callback or a writable signal |
+| Prop casing | `className`, `fetchPriority` | `class`, `fetchPriority` in JSX, `fetchpriority` in the DOM | `class`, `fetchpriority` | `class`, `fetchPriority` |
+| `style` | object | object | string | object, or an accessor of one |
+
+In Nanoviews every prop takes a plain value or a signal, and `Picture` takes its children in a second call, like an element: `Picture({ srcSet, sizes })(Image({ src, srcSet, sizes, placeholder, alt: 'A photo' }))`.
 
 ### Without a framework
 
@@ -317,7 +319,7 @@ Run with `-v` and read the `source -> output` lines: one per variant plus, when 
 
 - **`srcSet` given only to `Picture`.** The fallback `<img>` is then a single fixed url, and the browser that falls through to it downloads the full sized file. Pass it to both, and pass `sizes` to both too.
 - **A missing `sizes`.** The browser assumes `100vw` and picks the widest variant for a thumbnail.
-- **A `placeholder` that does not reset.** It is shown once per mount, so a new image source needs a remount — `key`, or a `{#key}` block in Svelte.
+- **A `placeholder` that does not reset.** It is shown once per mount, so a new image source needs a remount — `key`, a `{#key}` block in Svelte, or a `swap_` block in Nanoviews.
 - **`priority` on more than one image.** Marking everything as priority is the same as marking nothing.
 - Repeated `-m` values are an **and**, not an or: `-m '**/*.jpg' -m '**/hero*'` matches only the jpg files whose name starts with `hero`. For "either" use one brace glob, `-m '**/*.{jpg,png}'`, or one media query list.
 - **A `match` glob is tested against the absolute path.** `'src/images/*.jpg'` matches nothing; anchor it with `**/`, as `'**/src/images/*.jpg'`.

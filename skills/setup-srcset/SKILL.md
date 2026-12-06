@@ -1,6 +1,6 @@
 ---
 name: setup-srcset
-description: Add srcset responsive image generation to a project — pick the integration (Vite plugin, Webpack/Rspack loader, CLI baking, or a runtime proxy adapter), write the generation rules, wire the TypeScript types, and render the variants with the runtime helpers or the React/Preact/Svelte components. Apply when adding responsive images to a project or configuring a bundler for them.
+description: Add srcset responsive image generation to a project — pick the integration (Vite plugin, Webpack/Rspack loader, CLI baking, or a runtime proxy adapter), write the generation rules, wire the TypeScript types, and render the variants with the runtime helpers or the React/Preact/Svelte/Nanoviews components. Apply when adding responsive images to a project or configuring a bundler for them.
 license: MIT
 compatibility:
   - Claude Code
@@ -70,7 +70,7 @@ pnpm add -D @srcset/vite-plugin   # or @srcset/loader
 pnpm add @srcset/runtime
 ```
 
-Use the project's package manager — `yarn add -D`, `npm i -D`. For a framework, add the components package too: `@srcset/react`, `@srcset/preact` or `@srcset/svelte`.
+Use the project's package manager — `yarn add -D`, `npm i -D`. For a framework, add the components package too: `@srcset/react`, `@srcset/preact`, `@srcset/svelte` or `@srcset/nanoviews`.
 
 ## Configure Vite
 
@@ -198,7 +198,7 @@ const sizes = '(min-width: 900px) 800px, 100vw'
 </Picture>
 ```
 
-`srcSet` and `sizes` go to both — given only to `Picture`, the fallback `<img>` is left with one fixed url. `@srcset/preact` and `@srcset/svelte` expose the same two components; the `srcset` skill covers writing code against them.
+`srcSet` and `sizes` go to both — given only to `Picture`, the fallback `<img>` is left with one fixed url. `@srcset/preact`, `@srcset/svelte` and `@srcset/nanoviews` expose the same two components; the `srcset` skill covers writing code against them.
 
 ## Override Per Import
 
