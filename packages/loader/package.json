@@ -91,11 +91,11 @@
     "p-limit": "^7.3.0"
   },
   "devDependencies": {
-    "@rspack/core": "^2.1.4",
+    "@rspack/core": "^2.3.6",
     "@srcset/runtime": "workspace:^",
-    "@types/node": "^22.0.0",
-    "memfs": "^4.64.0",
-    "sharp": "^0.35.3",
-    "webpack": "^5.108.4"
+    "@types/node": "^22.20.7",
+    "memfs": "^4.80.1",
+    "sharp": "^0.35.6",
+    "webpack": "^5.113.0"
   }
 }
