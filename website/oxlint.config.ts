@@ -20,6 +20,13 @@ export default defineConfig({
   },
   overrides: [
     {
+      // The design of the social images: colors and sizes are data
+      files: ['src/pages/og/**'],
+      rules: {
+        'eslint/no-magic-numbers': 'off'
+      }
+    },
+    {
       // Classic script served as a static asset, not a module
       files: ['public/**'],
       env: {

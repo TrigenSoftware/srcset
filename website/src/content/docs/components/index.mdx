@@ -3,6 +3,11 @@ title: Components
 description: Picture and Image for React, Preact, Svelte and Nanoviews - sources ordered by format efficiency, blur-up placeholders, anti-CLS sizing and priority loading.
 sidebar:
   order: 1
+tableOfContents:
+  maxHeadingLevel: 2
+head:
+  - tag: title
+    content: 'Components: Picture and Image for React, Preact, Svelte | srcset'
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components'
@@ -337,7 +342,7 @@ It behaves the same in all four packages, and none of them preloads: `priority` 
 <Tabs syncKey="framework">
 <TabItem label="React">
 
-#### Picture props
+### Picture props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -347,7 +352,7 @@ It behaves the same in all four packages, and none of them preloads: `priority` 
 
 Every other prop goes to the `<picture>` element - `className`, `style`, `id`, event handlers.
 
-#### Image props
+### Image props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -358,7 +363,7 @@ Every other prop goes to the `<picture>` element - `className`, `style`, `id`, e
 
 Every other prop goes to the `<img>`: `alt`, `sizes`, `className`, `style`, `ref`, `onLoad`, `crossOrigin`, `referrerPolicy` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.
 
-#### React specifics
+### React specifics
 
 - **`'use client'`.** `Image` holds the loaded state, so it is a client module. The published build keeps client modules in a chunk of their own with the directive on top, so in an RSC application `Picture` still renders on the server and `Image` crosses to the client without a wrapper of yours.
 - **`ref`.** React 19 passes `ref` as a regular prop, so `<Image ref={...}/>` points at the `<img>`. Callback refs that return a cleanup function are supported - the cleanup is passed through untouched.
@@ -378,7 +383,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `className`, `style`, `ref
 </TabItem>
 <TabItem label="Preact">
 
-#### Picture props
+### Picture props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -388,7 +393,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `className`, `style`, `ref
 
 Every other prop goes to the `<picture>` element - `class` or `className`, `style`, `id`, event handlers.
 
-#### Image props
+### Image props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -401,7 +406,7 @@ Every other prop goes to the `<picture>` element - `class` or `className`, `styl
 
 Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `onLoad` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.
 
-#### Preact specifics
+### Preact specifics
 
 - **`imgRef` instead of `ref`.** Plain Preact does not forward `ref` to function components, so the ref has a prop of its own. It takes an object ref or a callback ref, and a callback returning a cleanup function is supported.
 - **`fetchpriority` is lowercase in the DOM.** The rendered attribute is `fetchpriority`, so style and query it under that name. In JSX pass the camel-case `fetchPriority` - the lowercase alias is removed from the props type to keep the two from clashing.
@@ -421,7 +426,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `onLoad` and the 
 </TabItem>
 <TabItem label="Svelte">
 
-#### Picture props
+### Picture props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -431,7 +436,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `onLoad` and the 
 
 Every other prop goes to the `<picture>` element - `class`, `style`, `id`, event handlers.
 
-#### Image props
+### Image props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -443,7 +448,7 @@ Every other prop goes to the `<picture>` element - `class`, `style`, `id`, event
 
 Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `onload` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.
 
-#### Svelte specifics
+### Svelte specifics
 
 - **Runes.** The components are written with `$props`, `$state`, `$derived` and `$bindable`, so they need Svelte 5 in runes mode.
 - **Element-style prop names.** Attributes keep the names they have in Svelte markup: `class`, a `style` string, `onload`, `fetchpriority`.
@@ -473,7 +478,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `onload`
 </TabItem>
 <TabItem label="Nanoviews">
 
-#### Picture props
+### Picture props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -482,7 +487,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `onload`
 
 The children go to the second call, `Picture(props)(...children)`, and are required: they must contain an `<img>`. Every other prop goes to the `<picture>` element - `class`, `style`, `id`, event handlers.
 
-#### Image props
+### Image props
 
 | Prop | Type | Description |
 | --- | --- | --- |
@@ -493,7 +498,7 @@ The children go to the second call, `Picture(props)(...children)`, and are requi
 
 Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `ref`, `onLoad` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.
 
-#### Nanoviews specifics
+### Nanoviews specifics
 
 - **A plain value or a signal.** Every prop takes either, like an attribute of a nanoviews element. A signal of `src`, `srcSet` or `priority` updates the `<img>` in place, and a signal of `srcSet` given to `Picture` keeps one `<source>` per mime type and updates it in place.
 - **Children in the second call.** `Picture` takes its children the way an element does: `Picture({ srcSet, sizes })(Image({ ... }))`.
