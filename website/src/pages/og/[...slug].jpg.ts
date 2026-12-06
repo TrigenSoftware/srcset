@@ -1,7 +1,4 @@
-import {
-  type CollectionEntry,
-  getCollection
-} from 'astro:content'
+import { getCollection } from 'astro:content'
 import { OGImageRoute } from 'astro-og-canvas'
 import {
   getOgTitle,
@@ -9,21 +6,15 @@ import {
 } from '../../og-image.ts'
 
 const fonts = './node_modules/@fontsource'
-const ink: [number, number, number] = [28, 26, 23]
 const entries = await getCollection('docs', hasOgImage)
 
-/**
- * Get the crumbs of a page: the docs, the section, which is the docs
- * directory, as each sidebar group is one, and the page name.
- * @param entry - Docs entry.
- * @returns Crumbs in capitals.
- */
-function getCrumbs({ id, data }: CollectionEntry<'docs'>) {
-  const section = id.replace(/\/.*/, '').replaceAll('-', ' ')
-  const crumbs = ['Docs', section, data.sidebar.label ?? data.title].map(crumb => crumb.toUpperCase())
-
-  // The index page of a section is named after it
-  return [...new Set(crumbs)]
+// Word joiners keep words with a hyphen, such as setup-srcset, on one line,
+// and no-break spaces keep a dash from starting a line and a word from ending the text alone
+function keepWords(text: string) {
+  return text
+    .replace(/(\w)-(\w)/g, '$1\u2060-\u2060$2')
+    .replaceAll(' - ', '\u00A0- ')
+    .replace(/ (\S+)$/, '\u00A0$1')
 }
 
 // The image that social networks and chats show for a link to a page, at /og/<page id>.jpg
@@ -34,8 +25,8 @@ export const {
   pages: Object.fromEntries(entries.map(entry => [
     entry.id,
     {
-      title: getOgTitle(entry),
-      description: getCrumbs(entry).join(' · ')
+      title: keepWords(getOgTitle(entry)),
+      description: keepWords(entry.data.description ?? '')
     }
   ])),
   // The route has the extension, so `trailingSlash` does not apply to it
@@ -48,28 +39,29 @@ export const {
     logo: {
       path: './src/assets/og-logo.png'
     },
+    // The paper of the light theme
     bgGradient: [[251, 251, 248]],
+    // A title of two lines and a description of three still fit in the image with these sizes
     padding: 64,
     font: {
       title: {
-        color: ink,
-        // A long title is smaller to fit in three lines
-        size: title.length > 48 ? 80 : 88,
-        lineHeight: 0.98,
+        color: [28, 26, 23],
+        size: 60,
+        lineHeight: 1.1,
         weight: 'ExtraBold',
         families: ['Inter']
       },
+      // Space Grotesk Regular: its files of every weight give the family this name
       description: {
-        color: ink,
-        size: 20,
-        lineHeight: 1.2,
-        weight: 'Bold',
-        families: ['JetBrains Mono']
+        color: [87, 83, 76],
+        size: 30,
+        lineHeight: 1.35,
+        families: ['Space Grotesk Light']
       }
     },
     fonts: [
       `${fonts}/inter/files/inter-latin-800-normal.woff2`,
-      `${fonts}/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2`
+      `${fonts}/space-grotesk/files/space-grotesk-latin-400-normal.woff2`
     ],
     format: 'JPEG',
     quality: 90
