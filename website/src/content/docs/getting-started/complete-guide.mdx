@@ -254,6 +254,32 @@ The components build the `<picture>` structure, order the sources by format effi
 
     The element ref is `bind:ref`, and `style` is a string rather than an object.
   </TabItem>
+  <TabItem label="Nanoviews">
+    ```ts title="src/Hero.ts"
+    import { component$ } from 'nanoviews'
+    import { Picture, Image } from '@srcset/nanoviews'
+    import { src, srcSet, placeholder } from './photo.jpg'
+
+    const sizes = '(max-width: 48rem) 100vw, 48rem'
+
+    export const Hero = component$(() => (
+      Picture({
+        srcSet,
+        sizes
+      })(
+        Image({
+          alt: 'A cat on a windowsill',
+          src,
+          srcSet,
+          placeholder,
+          sizes
+        })
+      )
+    ))
+    ```
+
+    Every prop takes a plain value or a signal, and `Picture` takes its children in a second call, like an element.
+  </TabItem>
 </Tabs>
 
 Three things this snippet is careful about:

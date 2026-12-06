@@ -1,15 +1,15 @@
 ---
 title: Components
-description: Picture and Image for React, Preact and Svelte - sources ordered by format efficiency, blur-up placeholders, anti-CLS sizing and priority loading.
+description: Picture and Image for React, Preact, Svelte and Nanoviews - sources ordered by format efficiency, blur-up placeholders, anti-CLS sizing and priority loading.
 sidebar:
   order: 1
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components'
 
-`@srcset/react`, `@srcset/preact` and `@srcset/svelte` ship the same two components. `Picture` renders a `<picture>` with one `<source>` per format, `Image` renders the `<img>`. Both take the exports of an [image module](/getting-started/image-modules/) as they are - and the object a [proxy adapter](/proxies/) builds at runtime has the same shape, so it works too.
+`@srcset/react`, `@srcset/preact`, `@srcset/svelte` and `@srcset/nanoviews` ship the same two components. `Picture` renders a `<picture>` with one `<source>` per format, `Image` renders the `<img>`. Both take the exports of an [image module](/getting-started/image-modules/) as they are - and the object a [proxy adapter](/proxies/) builds at runtime has the same shape, so it works too.
 
-The components are thin wrappers around the helpers of [`@srcset/runtime`](/api/runtime/): they add the markup structure, the blur-up placeholder, the intrinsic size and the loading attributes. Pick a framework in the tabs - the choice is remembered down the page - and everything outside the tabs applies to all three packages alike.
+The components are thin wrappers around the helpers of [`@srcset/runtime`](/api/runtime/): they add the markup structure, the blur-up placeholder, the intrinsic size and the loading attributes. Pick a framework in the tabs - the choice is remembered down the page - and everything outside the tabs applies to all four packages alike.
 
 ## Install
 
@@ -78,6 +78,29 @@ Needs `svelte` 5 or newer and `@srcset/runtime` - both are peer dependencies.
   <TabItem label="npm">
     ```sh frame="none"
     npm i @srcset/svelte @srcset/runtime
+    ```
+  </TabItem>
+</Tabs>
+
+</TabItem>
+<TabItem label="Nanoviews">
+
+Needs `nanoviews` 1 or newer and `@srcset/runtime` - both are peer dependencies.
+
+<Tabs syncKey="package-manager">
+  <TabItem label="pnpm">
+    ```sh frame="none"
+    pnpm add @srcset/nanoviews @srcset/runtime
+    ```
+  </TabItem>
+  <TabItem label="yarn">
+    ```sh frame="none"
+    yarn add @srcset/nanoviews @srcset/runtime
+    ```
+  </TabItem>
+  <TabItem label="npm">
+    ```sh frame="none"
+    npm i @srcset/nanoviews @srcset/runtime
     ```
   </TabItem>
 </Tabs>
@@ -166,6 +189,32 @@ export function Hero() {
 ```
 
 </TabItem>
+<TabItem label="Nanoviews">
+
+```ts title="Hero.ts"
+import { component$ } from 'nanoviews'
+import { Picture, Image } from '@srcset/nanoviews'
+import { src, srcSet, placeholder } from './photo.jpg'
+
+const sizes = '(max-width: 48rem) 100vw, 48rem'
+
+export const Hero = component$(() => (
+  Picture({
+    srcSet,
+    sizes
+  })(
+    Image({
+      alt: 'A cat on a windowsill',
+      src,
+      srcSet,
+      placeholder,
+      sizes
+    })
+  )
+))
+```
+
+</TabItem>
 </Tabs>
 
 Both components take the same `srcSet` array: `Picture` groups it into `<source>` elements, `Image` narrows it to the format of `src` for the `<img>`. Pass it to both - given only to `Picture`, the fallback `<img>` is left with one fixed url.
@@ -173,7 +222,7 @@ Both components take the same `srcSet` array: `Picture` groups it into `<source>
 `Image` works on its own as well: without a `Picture` around it the `<img>` carries the variants of a single format, which is enough when the rule generates only one.
 
 <Aside type="caution">
-`<picture>` renders nothing without a child `<img>`. `Picture` only builds the `<source>` elements - the element that actually displays an image is the `<img>` inside it, so the `children` prop is required and must contain an `Image` or a plain `<img>`.
+`<picture>` renders nothing without a child `<img>`. `Picture` only builds the `<source>` elements - the element that actually displays an image is the `<img>` inside it, so its children are required and must contain an `Image` or a plain `<img>`.
 </Aside>
 
 ## What they render
@@ -246,7 +295,7 @@ img {
 
 The background is set with `background-size: cover`, and your own `style` is merged after it, so a background of your own wins. On the server the state is always "loading", so the blurred preview is part of the SSR markup; on mount the components check the element's `complete` and `naturalWidth`, so a cached image skips the placeholder entirely instead of flashing it after hydration.
 
-The placeholder is shown **once per mount**. Swapping `src` on a mounted `Image` keeps the loaded state, so the new image appears without a preview - remount the component instead: a `key` in React and Preact, a `{#key}` block in Svelte. Both are in the reference below.
+The placeholder is shown **once per mount**. Swapping `src` on a mounted `Image` keeps the loaded state, so the new image appears without a preview - remount the component instead: a `key` in React and Preact, a `{#key}` block in Svelte, a `swap_` block in Nanoviews. All three are in the reference below.
 
 ## Size without layout shift
 
@@ -281,7 +330,7 @@ Variants built by the [proxy adapters](/proxies/) have no `height` - the source 
 
 Use it for one image per page. Marking everything as priority is the same as marking nothing.
 
-It behaves the same in all three packages, and none of them preloads: `priority` only sets the two attributes, so it is safe inside a `Picture`. When a hero image needs a head start beyond that, put a `<link rel="preload">` in the document head yourself - and point it at the format the browser will actually take, which inside a `<picture>` is not the fallback.
+It behaves the same in all four packages, and none of them preloads: `priority` only sets the two attributes, so it is safe inside a `Picture`. When a hero image needs a head start beyond that, put a `<link rel="preload">` in the document head yourself - and point it at the format the browser will actually take, which inside a `<picture>` is not the fallback.
 
 ## Reference
 
@@ -419,6 +468,49 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `onload`
       placeholder={photo.placeholder}
     />
   {/key}
+  ```
+
+</TabItem>
+<TabItem label="Nanoviews">
+
+#### Picture props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `srcSet` | `Signalish<SrcSetEntry[]>` | Variants to render the `<source>` elements from, grouped by mime type and ordered by format efficiency. Required. |
+| `sizes` | `Signalish<string>` | `sizes` for every generated `<source>`. Should match the `sizes` of the `<img>`. |
+
+The children go to the second call, `Picture(props)(...children)`, and are required: they must contain an `<img>`. Every other prop goes to the `<picture>` element - `class`, `style`, `id`, event handlers.
+
+#### Image props
+
+| Prop | Type | Description |
+| --- | --- | --- |
+| `src` | `Signalish<SrcSetEntry>` | Variant for the `src` attribute and the intrinsic size. |
+| `srcSet` | `Signalish<SrcSetEntry[] \| string>` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
+| `placeholder` | `Signalish<string>` | Data-url shown as a background until the image loads. |
+| `priority` | `Signalish<boolean>` | Eager loading and `fetchpriority="high"`. |
+
+Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `ref`, `onLoad` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.
+
+#### Nanoviews specifics
+
+- **A plain value or a signal.** Every prop takes either, like an attribute of a nanoviews element. A signal of `src`, `srcSet` or `priority` updates the `<img>` in place, and a signal of `srcSet` given to `Picture` keeps one `<source>` per mime type and updates it in place.
+- **Children in the second call.** `Picture` takes its children the way an element does: `Picture({ srcSet, sizes })(Image({ ... }))`.
+- **`ref`.** It takes a callback or a writable signal, as on an element: it gets the `<img>` once it is built, and `null` once it is unmounted.
+- Prop names are the nanoviews ones: `class`, `fetchPriority`, `onLoad`. `style` is an object or an accessor of one, and the placeholder background is merged into it.
+- **`src` and `srcset` come last.** Nanoviews writes attributes in the order of the props, and a browser may start the request as soon as `src` is set, so `Image` writes `loading`, `fetchpriority` and the size first.
+- To reset the placeholder for a new source, rebuild the image with a `swap_` block:
+
+  ```ts
+  swap_($photo, photo => (
+    Image({
+      alt: photo.alt,
+      src: photo.src,
+      srcSet: photo.srcSet,
+      placeholder: photo.placeholder
+    })
+  ))
   ```
 
 </TabItem>

@@ -15,7 +15,7 @@ Highly customizable tools for generating [responsive images](https://developer.m
 - 📸 Convert images to [modern formats](https://developer.mozilla.org/en-US/docs/Learn/HTML/Multimedia_and_embedding/Responsive_images#use_modern_image_formats_boldly) such as [WebP](https://developers.google.com/speed/webp) and [Avif](https://jakearchibald.com/2020/avif-has-landed/)
 - ⚡️ Powered by [sharp](https://sharp.pixelplumbing.com/)
 - 🧩 [Webpack](https://webpack.js.org/), [Rspack](https://rspack.rs/) and [Vite](https://vite.dev/) integrations
-- 🖼 Сomponents for React, Preact and Svelte: blur-up placeholders, priority loading, tree-shakable image modules
+- 🖼 Components for React, Preact, Svelte and Nanoviews: blur-up placeholders, priority loading, tree-shakable image modules
 - 🌐 Image proxy adapters - [imgproxy](https://imgproxy.net/) and [Cloudflare](https://developers.cloudflare.com/images/) - runtime srcset urls for content images, e.g. from an API or a CMS
 
 For more details, guides and API references, check out the [documentation website](https://srcset.js.org).
@@ -34,6 +34,7 @@ For more details, guides and API references, check out the [documentation websit
 | [`@srcset/react`](packages/react#readme) | React components for responsive images: Picture and Image. | [![NPM version][react-npm]][react-npm-url] |
 | [`@srcset/preact`](packages/preact#readme) | Preact components for responsive images: Picture and Image. | [![NPM version][preact-npm]][preact-npm-url] |
 | [`@srcset/svelte`](packages/svelte#readme) | Svelte components for responsive images: Picture and Image. | [![NPM version][svelte-npm]][svelte-npm-url] |
+| [`@srcset/nanoviews`](packages/nanoviews#readme) | Nanoviews components for responsive images: Picture and Image. | [![NPM version][nanoviews-npm]][nanoviews-npm-url] |
 
 <!-- core -->
 
@@ -84,3 +85,8 @@ For more details, guides and API references, check out the [documentation websit
 
 [svelte-npm]: https://img.shields.io/npm/v/%40srcset%2Fsvelte.svg
 [svelte-npm-url]: https://npmjs.com/package/@srcset/svelte
+
+<!-- nanoviews -->
+
+[nanoviews-npm]: https://img.shields.io/npm/v/%40srcset%2Fnanoviews.svg
+[nanoviews-npm-url]: https://npmjs.com/package/@srcset/nanoviews

@@ -18,7 +18,7 @@ The [`setup-srcset`](https://github.com/TrigenSoftware/srcset/tree/main/skills/s
 - **Pick the integration from the repository** - `vite.config.*`, `webpack.config.*`, `rspack.config.*` and the `package.json` scripts decide between the [Vite plugin](/integrations/vite-plugin/), the [loader](/integrations/loader/), [cli baking](/integrations/baking/) and the [proxy adapters](/proxies/). Telling it which one to use works too.
 - **Write the [rules](/getting-started/rules/), not just copy them** - the first match wins, a rule without `match` is the catch-all and goes last, a width of 1 or less is a multiplier, the first format is the fallback when the source format is not in the list, and png, gif and svg need rules of their own.
 - **Wire the ambient types** - the `client` reference the chosen integration ships, kept next to the `vite/client` one a Vite project already has.
-- **Render the variants** - the `Picture` and `Image` [components](/components/) for React, Preact or Svelte, or `getImageProps` and `getSourceProps` when the project has no component package.
+- **Render the variants** - the `Picture` and `Image` [components](/components/) for React, Preact, Svelte or Nanoviews, or `getImageProps` and `getSourceProps` when the project has no component package.
 - **Finish with the four checks** - the emitted assets, the length of `srcSet`, the rendered markup, and a type-check.
 
 <Tabs syncKey="package-manager">

@@ -300,6 +300,35 @@ importers:
     linkDirectory: false
     publishDirectory: package
 
+  packages/nanoviews:
+    devDependencies:
+      '@nanoviews/testing-library':
+        specifier: ^1.0.0
+        version: 1.0.0(@testing-library/dom@10.4.1)(nanoviews@1.1.2)(vitest@4.1.10)
+      '@size-limit/preset-small-lib':
+        specifier: ^13.0.0
+        version: 13.0.3(size-limit@13.0.3)
+      '@srcset/runtime':
+        specifier: workspace:^
+        version: link:../runtime
+      '@testing-library/dom':
+        specifier: ^10.0.0
+        version: 10.4.1
+      '@testing-library/jest-dom':
+        specifier: ^6.6.3
+        version: 6.10.0(@testing-library/dom@10.4.1)
+      happy-dom:
+        specifier: ^20.0.0
+        version: 20.11.1
+      nanoviews:
+        specifier: ^1.1.2
+        version: 1.1.2
+      size-limit:
+        specifier: ^13.0.0
+        version: 13.0.3
+    linkDirectory: false
+    publishDirectory: package
+
   packages/preact:
     devDependencies:
       '@size-limit/preset-small-lib':
@@ -1394,6 +1423,17 @@ packages:
 
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
+
+  '@nanoviews/testing-library@1.0.0':
+    resolution: {integrity: sha512-y5o/XXwIfJC3cJnZCc7XTV34V7jaXrwqfoQrhrx0YJX9grDeQjpN8i8CpRHKmP6Y74Ry/BV7humxf62C6F6NaQ==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@testing-library/dom': '>=7'
+      nanoviews: ^1.0.0
+      vitest: '>=1'
+    peerDependenciesMeta:
+      vitest:
+        optional: true
 
   '@napi-rs/wasm-runtime@1.1.6':
     resolution: {integrity: sha512-ZLv/JdUfkvOy9eCnnBaGfiO+XimbjebAeO+MRQqD/B+FR1tnRN0tpKSJHRbE8sFfS6aqsXZ67TQjfwfsxULVbg==}
@@ -2723,6 +2763,10 @@ packages:
     resolution: {integrity: sha512-xRQbDb9BnwDafYNn6Vwl839DYVjqXYb1XVGtWAZ1kcDc6iwAL4hg3B1dZlRiuENFeO2H53gFG3in621AdERVAg==}
     engines: {node: '>=0.4.0'}
     hasBin: true
+
+  agera@2.6.0:
+    resolution: {integrity: sha512-5Rm7k2/xwpx4nrVduvQ2z/GkIVMa6LBzse3ed1EOJUQyLhcvaAFX8yhK/zS1KqSPBy64qiHxy75BKqFzXX+vEQ==}
+    engines: {node: '>=24'}
 
   ajv-draft-04@1.0.0:
     resolution: {integrity: sha512-mv00Te6nmYbRp5DCwclxtt7yV/joXJPGS7nM+97GdxvuttCOfgI3K4U25zboyeX0O+myI8ERluxQe5wljMmVIw==}
@@ -4255,6 +4299,10 @@ packages:
   jsonfile@6.2.1:
     resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
+  kida@2.5.0:
+    resolution: {integrity: sha512-03dfBC+aNYJAoCRyWAIiftZeSkZiVrxTxfyIxlYXEJ5gqRrsHMhqgNxZyEo9QxWQqPoX5mp36HuGkyzlzRe6fA==}
+    engines: {node: '>=24'}
+
   kind-of@6.0.3:
     resolution: {integrity: sha512-dcS1ul+9tmeD95T+x28/ehLgd9mENa3LsvDTtzm3vyBEO7RPptvAD+t44WVXaUjTBRcrpFeFlC8WCruUR456hw==}
     engines: {node: '>=0.10.0'}
@@ -4739,6 +4787,10 @@ packages:
 
   nanospinner@1.2.2:
     resolution: {integrity: sha512-Zt/AmG6qRU3e+WnzGGLuMCEAO/dAu45stNbHY223tUxldaDAeE+FxSPsd9Q+j+paejmm0ZbrNVs5Sraqy3dRxA==}
+
+  nanoviews@1.1.2:
+    resolution: {integrity: sha512-9+puXoIDNg9nAnjXvtUB6m7fOzsbIi21sI8ihEEBQGONKHCG66BTuIoS1jl84HJupQ+jv12tSfCdINudsz+UIQ==}
+    engines: {node: '>=24'}
 
   negotiator@0.6.3:
     resolution: {integrity: sha512-+EUsqGPLsM+j/zdChZjsnX51g4XrHFOIXwfnCVPGlQk/k5giakcKsuxCObBRu6DSm9opw/O6slWbJdghQM4bBg==}
@@ -7223,6 +7275,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@nanoviews/testing-library@1.0.0(@testing-library/dom@10.4.1)(nanoviews@1.1.2)(vitest@4.1.10)':
+    dependencies:
+      '@testing-library/dom': 10.4.1
+      nanoviews: 1.1.2
+    optionalDependencies:
+      vitest: 4.1.10(@types/node@22.20.1)(@vitest/coverage-v8@4.1.10)(happy-dom@20.11.1)(vite@8.1.5(@types/node@22.20.1)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.49.0)(yaml@2.9.0))
+
   '@napi-rs/wasm-runtime@1.1.6(@emnapi/core@1.11.1)(@emnapi/runtime@1.11.1)':
     dependencies:
       '@emnapi/core': 1.11.1
@@ -8396,6 +8455,8 @@ snapshots:
       acorn: 8.17.0
 
   acorn@8.17.0: {}
+
+  agera@2.6.0: {}
 
   ajv-draft-04@1.0.0(ajv@8.20.0):
     optionalDependencies:
@@ -10206,6 +10267,10 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.11
 
+  kida@2.5.0:
+    dependencies:
+      agera: 2.6.0
+
   kind-of@6.0.3: {}
 
   kleur@4.1.5: {}
@@ -10890,6 +10955,11 @@ snapshots:
   nanospinner@1.2.2:
     dependencies:
       picocolors: 1.1.1
+
+  nanoviews@1.1.2:
+    dependencies:
+      csstype: 3.2.3
+      kida: 2.5.0
 
   negotiator@0.6.3: {}
 
