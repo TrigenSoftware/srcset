@@ -5,6 +5,8 @@ import llmsTxt from 'starlight-llms-txt'
 import { viewTransitions } from 'astro-vtbot/starlight-view-transitions'
 import { rehypeNormalizeContent } from './rehype.js'
 
+const isProduction = process.env.NODE_ENV === 'production'
+
 export default defineConfig({
   site: 'https://srcset.js.org',
   markdown: {
@@ -74,8 +76,25 @@ export default defineConfig({
             name: 'twitter:image',
             content: 'https://srcset.js.org/og-image.jpg'
           }
+        },
+        isProduction && {
+          tag: 'script',
+          attrs: {
+            src: 'https://cloud.umami.is/script.js',
+            'data-website-id': '475240dc-1f87-4421-8266-0fb554111d5b',
+            defer: true,
+            // Required to pass the COEP require-corp check
+            crossorigin: 'anonymous'
+          }
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            name: 'google-site-verification',
+            content: 'JbpBLn9A_qAr4OqSunPoFWeahyME9dMplBMUsaOK_I4'
+          }
         }
-      ],
+      ].filter(Boolean),
       social: [
         {
           label: 'GitHub',
