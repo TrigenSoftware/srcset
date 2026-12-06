@@ -14,7 +14,7 @@
     "@srcset/loader": "*",
     "@swc/core": "^1.16.30",
     "html-webpack-plugin": "^5.6.8",
-    "preact": "^10.29.8",
+    "preact": "^11.3.0",
     "swc-loader": "^0.2.7",
     "webpack": "^5.113.0",
     "webpack-cli": "^7.3.1",
