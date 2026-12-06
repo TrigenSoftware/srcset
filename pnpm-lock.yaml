@@ -144,8 +144,8 @@ importers:
         specifier: ^5.6.8
         version: 5.6.8(@rspack/core@2.3.6)(webpack@5.113.0)
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.3.0
+        version: 11.3.0
       swc-loader:
         specifier: ^0.2.7
         version: 0.2.7(@swc/core@1.16.30)(webpack@5.113.0)
@@ -343,13 +343,13 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
       '@testing-library/preact':
         specifier: ^3.2.6
-        version: 3.2.6(preact@10.29.8)
+        version: 3.2.6(preact@11.3.0)
       happy-dom:
         specifier: ^21.0.4
         version: 21.0.4
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.3.0
+        version: 11.3.0
       size-limit:
         specifier: ^14.3.0
         version: 14.3.0
@@ -4913,10 +4913,10 @@ packages:
     resolution: {integrity: sha512-C+y9x90UElAddDZmV4qOx9W53B61PO7cIqWz2dQsWlwswuq4mr8NEwytdGKboYbQlGZ3awrkTeNvcZiZNHnQ8A==}
     engines: {node: '>=20'}
 
-  preact@10.29.8:
-    resolution: {integrity: sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q==}
+  preact@11.3.0:
+    resolution: {integrity: sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg==}
     peerDependencies:
-      preact-render-to-string: '>=5'
+      preact-render-to-string: '>=6.7.0'
     peerDependenciesMeta:
       preact-render-to-string:
         optional: true
@@ -7826,10 +7826,10 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@22.20.7)(@vitest/coverage-v8@5.1.2)(happy-dom@21.0.4)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.1)(jiti@2.6.1)(terser@5.51.4)(yaml@2.9.0))
 
-  '@testing-library/preact@3.2.6(preact@10.29.8)':
+  '@testing-library/preact@3.2.6(preact@11.3.0)':
     dependencies:
       '@testing-library/dom': 10.4.2
-      preact: 10.29.8
+      preact: 11.3.0
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -10802,7 +10802,7 @@ snapshots:
 
   powershell-utils@0.2.1: {}
 
-  preact@10.29.8: {}
+  preact@11.3.0: {}
 
   presentable-error@0.0.1: {}
 

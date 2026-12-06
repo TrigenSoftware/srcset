@@ -1,4 +1,5 @@
 import type {
+  AllHTMLAttributes,
   CSSProperties,
   ComponentProps,
   Ref,
@@ -26,7 +27,15 @@ function applyRef<T>(ref: Ref<T> | undefined, node: T | null) {
   return undefined
 }
 
-export interface ImageProps extends Omit<ComponentProps<'img'>, 'src' | 'srcSet' | 'srcset' | 'placeholder' | 'style' | 'ref' | 'fetchpriority'> {
+/**
+ * Attributes that name the image: Preact 11 types `<img>` props as a union
+ * that ties them to `role`, so image props take them loosely, as Preact 10 does.
+ */
+type ImgNameAttributes = 'alt' | 'title' | 'role' | 'aria-label' | 'aria-labelledby'
+
+type ImgAttributes = Omit<ComponentProps<'img'>, ImgNameAttributes> & Pick<AllHTMLAttributes<HTMLImageElement>, ImgNameAttributes>
+
+export interface ImageProps extends Omit<ImgAttributes, 'src' | 'srcSet' | 'srcset' | 'placeholder' | 'style' | 'ref' | 'fetchpriority'> {
   /**
    * Image variant for the `src` attribute and intrinsic size.
    */
@@ -108,6 +117,7 @@ export function Image({
   }
 
   return (
+    // @ts-expect-error - Preact 11 types `<img>` props as a union that ties `role` to `alt`, `title` and ARIA labels, forwarded props are checked by `ImageProps`
     <img
       {...props}
       {...imageProps}
