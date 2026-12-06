@@ -1,7 +1,7 @@
 {
   "name": "@srcset/preact",
   "type": "module",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Preact components for responsive images: Picture and Image.",
   "author": {
     "name": "Dan Onoshko",

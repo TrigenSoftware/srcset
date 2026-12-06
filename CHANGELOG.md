@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.0](https://github.com/TrigenSoftware/srcset/compare/v1.0.0...v1.1.0) (2026-12-06)
+
+### Features
+
+* **nanoviews:** add Nanoviews components ([#56](https://github.com/TrigenSoftware/srcset/issues/56)) ([607e028](https://github.com/TrigenSoftware/srcset/commit/607e0289f0a5839351ebfb20c2d19fdb2e16c9fa))
+
+### Bug Fixes
+
+* **preact:** support Preact 11 types ([#66](https://github.com/TrigenSoftware/srcset/issues/66)) ([efe03e7](https://github.com/TrigenSoftware/srcset/commit/efe03e700f0bec3c099f21a90fdd086a52a454d8))
+
 ## 1.0.0 (2026-09-03)
 
 ### Features
