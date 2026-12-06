@@ -75,7 +75,7 @@
     "@size-limit/preset-small-lib": "^13.0.0",
     "@srcset/runtime": "workspace:^",
     "@testing-library/dom": "^10.0.0",
-    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/jest-dom": "^8.0.0",
     "happy-dom": "^20.0.0",
     "nanoviews": "^1.1.2",
     "size-limit": "^13.0.0"
