@@ -42,6 +42,5 @@ tmp
 .codex
 .claude
 .agents
-skills-lock.json
 .svelte-kit/
 .astro/
