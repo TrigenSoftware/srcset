@@ -83,6 +83,6 @@
     "happy-dom": "^21.0.4",
     "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.0"
   }
 }
