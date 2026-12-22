@@ -75,7 +75,7 @@
   },
   "devDependencies": {
     "@srcset/runtime": "workspace:^",
-    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/package": "^4.0.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
