@@ -1,7 +1,7 @@
 {
   "name": "@srcset/cloudflare",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Adapter for Cloudflare image transformations: srcset variant urls for content images, e.g. from an API or a CMS.",
   "author": {
     "name": "Dan Onoshko",

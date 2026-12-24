@@ -1,7 +1,7 @@
 {
   "name": "@srcset/core",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Highly customizable tool for generating responsive images.",
   "author": {
     "name": "Dan Onoshko",

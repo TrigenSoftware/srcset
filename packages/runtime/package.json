@@ -1,7 +1,7 @@
 {
   "name": "@srcset/runtime",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Tiny runtime helpers for working with generated srcsets.",
   "author": {
     "name": "Dan Onoshko",
