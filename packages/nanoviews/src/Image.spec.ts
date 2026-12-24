@@ -255,5 +255,120 @@ describe('nanoviews', () => {
 
       expect($image()).toBeNull()
     })
+
+    describe('failed load', () => {
+      it('should replace data-loading with data-failed', () => {
+        render(Image({
+          alt: 'photo',
+          src: createSrc('jpg', 640)
+        }))
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+
+        expect(image).toHaveAttribute('data-failed')
+        expect(image).not.toHaveAttribute('data-loading')
+      })
+
+      it('should drop placeholder', () => {
+        render(Image({
+          alt: 'photo',
+          src: createSrc('jpg', 640),
+          placeholder: 'data:image/webp;base64,abc'
+        }))
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+
+        expect(image.style.backgroundImage).toBe('')
+      })
+
+      it('should call onError prop', () => {
+        const onError = vi.fn()
+
+        render(Image({
+          alt: 'photo',
+          src: createSrc('jpg', 640),
+          onError
+        }))
+
+        fireEvent.error(screen.getByAltText('photo'))
+
+        expect(onError).toHaveBeenCalledOnce()
+      })
+
+      it('should stay when src gets the same source', () => {
+        const $src = signal(createSrc('jpg', 640))
+
+        render(Image({
+          alt: 'photo',
+          src: $src
+        }))
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+        $src(createSrc('jpg', 640))
+
+        expect(image).toHaveAttribute('data-failed')
+      })
+
+      it('should start over for a new source', () => {
+        const $src = signal(createSrc('jpg', 640))
+
+        render(Image({
+          alt: 'photo',
+          src: $src,
+          placeholder: 'data:image/webp;base64,abc'
+        }))
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+        $src(createSrc('jpg', 320))
+
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).toHaveAttribute('data-loading')
+        expect(image.style.backgroundImage).toBe('url("data:image/webp;base64,abc")')
+      })
+
+      it('should start over when onError sets a new source', () => {
+        const $src = signal(createSrc('jpg', 640))
+
+        render(Image({
+          alt: 'photo',
+          src: $src,
+          onError: () => {
+            $src(createSrc('jpg', 320))
+          }
+        }))
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+
+        expect(image).toHaveAttribute('src', '/images/image@320w.jpg')
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).toHaveAttribute('data-loading')
+      })
+
+      it('should end when the browser loads another candidate', () => {
+        render(Image({
+          alt: 'photo',
+          src: createSrc('jpg', 640),
+          srcSet: createSrcSet('jpg', [320, 640])
+        }))
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+        fireEvent.load(image)
+
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).not.toHaveAttribute('data-loading')
+      })
+    })
   })
 })

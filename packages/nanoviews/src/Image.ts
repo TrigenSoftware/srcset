@@ -28,8 +28,8 @@ export interface ImageProps extends Omit<Attributes<'img'>, 'src' | 'srcSet'> {
    */
   srcSet?: Signalish<SrcSetEntry[] | string | undefined>
   /**
-   * Data-url shown as a background until the image loads.
-   * Shown once per build: rebuild the image with a block, like `swap_`, for a new image source.
+   * Data-url shown as a background until the image loads or fails.
+   * Once loaded, it does not come back: rebuild the image with a block, like `swap_`, for a new image source.
    */
   placeholder?: Signalish<string | undefined>
   /**
@@ -56,11 +56,17 @@ export const Image = component$(({
   fetchPriority,
   style: $style,
   onLoad,
+  onError,
   ...props
 }: ImageProps) => {
-  const $loaded = signal(false)
+  // `true` once the image is loaded, or the source that failed to load:
+  // a new source has not failed yet.
+  const $outcome = signal<string | true>()
   const $element = signal<HTMLImageElement | null>(null)
   const $imageProps = computed(() => getImageProps($get(src), $get(srcSet)))
+  const $source = computed(() => `${$imageProps().src} ${$imageProps().srcSet}`)
+  const $failed = computed(() => $outcome() === $source())
+  const $pending = computed(() => !$failed() && $outcome() !== true)
   const $size = computed(() => {
     const entry = $get(src)
     const finalWidth = $get(width)
@@ -82,7 +88,7 @@ export const Image = component$(({
     const url = $get(placeholder)
     const style = $get($style)
 
-    return url && !$loaded()
+    return url && $pending()
       ? {
         backgroundImage: `url(${url})`,
         backgroundSize: 'cover',
@@ -93,11 +99,12 @@ export const Image = component$(({
 
   // An image from the cache may be complete before its load event fires:
   // drop the placeholder before the first paint instead of flashing it.
+  // A failure needs no check: without hydration its event is never missed.
   effect$(() => {
     const element = $element()
 
     if (element?.complete && element.naturalWidth > 0) {
-      $loaded(true)
+      $outcome(true)
     }
   })
 
@@ -108,15 +115,20 @@ export const Image = component$(({
       ref?.(element)
     },
     onLoad(event) {
-      $loaded(true)
+      $outcome(true)
       onLoad?.(event)
+    },
+    onError(event) {
+      $outcome($source())
+      onError?.(event)
     },
     width: () => $size().width,
     height: () => $size().height,
     loading: when(priority, 'eager', or(loading, 'lazy')),
     decoding: or(decoding, 'async'),
     fetchPriority: when(priority, 'high', fetchPriority),
-    'data-loading': () => ($loaded() ? undefined : ''),
+    'data-loading': () => ($pending() ? '' : undefined),
+    'data-failed': () => ($failed() ? '' : undefined),
     style: $imageStyle,
     // Attributes apply in key order, and a browser may start the request
     // as soon as `src` is set: everything that shapes it goes first.

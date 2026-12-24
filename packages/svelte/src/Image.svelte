@@ -13,8 +13,8 @@
      */
     srcSet?: SrcSetEntry[] | string
     /**
-     * Data-url shown as a background until the image loads.
-     * Shown once per mount: remount with a `#key` block for a new image source.
+     * Data-url shown as a background until the image loads or fails.
+     * Once loaded, it does not come back: remount with a `#key` block for a new image source.
      */
     placeholder?: string
     /**
@@ -29,7 +29,10 @@
 </script>
 
 <script lang="ts">
-  import { getImageProps } from '@srcset/runtime'
+  import {
+    checkImageLoad,
+    getImageProps
+  } from '@srcset/runtime'
 
   let {
     src,
@@ -43,21 +46,29 @@
     fetchpriority,
     style,
     onload,
+    onerror,
     ref = $bindable(null),
     ...props
   }: ImageProps = $props()
-  let loaded = $state(false)
+  // `true` once the image is loaded, or the source that failed to load:
+  // a new source has not failed yet.
+  let outcome = $state<string | true>()
   const imageProps = $derived(getImageProps(src, srcSet))
-  const showPlaceholder = $derived(Boolean(placeholder) && !loaded)
+  const source = $derived(`${imageProps.src} ${imageProps.srcSet}`)
+  const failed = $derived(outcome === source)
+  const pending = $derived(!failed && outcome !== true)
+  const showPlaceholder = $derived(Boolean(placeholder) && pending)
   // The intrinsic pair applies only as a whole: with a single explicit
   // dimension, filling the other from the variant would skew the ratio.
   const intrinsic = $derived(width === undefined && height === undefined && src !== undefined)
 
-  // The load event may have fired before hydration for cached images.
+  // The load or error event may have fired before hydration.
   $effect(() => {
-    if (ref?.complete && ref.naturalWidth > 0) {
-      loaded = true
-    }
+    const checked = source
+
+    checkImageLoad(ref, (loaded) => {
+      outcome = loaded || checked
+    })
   })
 </script>
 
@@ -79,10 +90,15 @@
   loading={priority ? 'eager' : loading ?? 'lazy'}
   decoding={decoding ?? 'async'}
   fetchpriority={priority ? 'high' : fetchpriority}
-  data-loading={loaded ? undefined : ''}
+  data-loading={pending ? '' : undefined}
+  data-failed={failed ? '' : undefined}
   onload={(event) => {
-    loaded = true
+    outcome = true
     onload?.(event)
+  }}
+  onerror={(event) => {
+    outcome = source
+    onerror?.(event)
   }}
   style={showPlaceholder
     ? `background-image:url(${placeholder});background-size:cover;${style ?? ''}`
