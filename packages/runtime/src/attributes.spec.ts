@@ -82,6 +82,18 @@ describe('runtime', () => {
         })
       })
 
+      it('should put srcset before src', () => {
+        const src = createSrc('jpg', 640)
+
+        expect(Object.keys(getImageProps(src, createSrcSet('jpg', [320, 640])))).toEqual(['srcSet', 'src'])
+      })
+
+      it('should put srcset string before src', () => {
+        const src = createSrc('jpg', 640)
+
+        expect(Object.keys(getImageProps(src, 'custom 1x'))).toEqual(['srcSet', 'src'])
+      })
+
       it('should make srcset without src', () => {
         expect(getImageProps(undefined, createSrcSet('jpg', [320, 640]))).toEqual({
           srcSet: '/images/image@320w.jpg 320w, /images/image@640w.jpg 640w'

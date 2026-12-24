@@ -120,7 +120,6 @@ export function Image({
     // @ts-expect-error - Preact 11 types `<img>` props as a union that ties `role` to `alt`, `title` and ARIA labels, forwarded props are checked by `ImageProps`
     <img
       {...props}
-      {...imageProps}
       ref={refCallback}
       width={finalWidth}
       height={finalHeight}
@@ -137,6 +136,10 @@ export function Image({
           ...style
         }
         : style}
+      // A browser may start the request as soon as `src` is set:
+      // everything that shapes it goes first.
+      srcSet={imageProps.srcSet}
+      src={imageProps.src}
     />
   )
 }

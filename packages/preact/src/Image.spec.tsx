@@ -191,6 +191,21 @@ describe('preact', () => {
       expect(image).toHaveAttribute('fetchpriority', 'low')
     })
 
+    it('should set attributes that shape the request before src', () => {
+      render(
+        <Image
+          alt='photo'
+          priority
+          sizes='100vw'
+          src={createSrc('jpg', 640)}
+          srcSet={createSrcSet('jpg', [320, 640])}
+          placeholder='data:image/webp;base64,abc'
+        />
+      )
+
+      expect(screen.getByAltText('photo').getAttributeNames().slice(-2)).toEqual(['srcset', 'src'])
+    })
+
     it('should show placeholder background until load', () => {
       render(
         <Image
