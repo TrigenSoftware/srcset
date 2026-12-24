@@ -77,7 +77,7 @@
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "happy-dom": "^21.0.4",
-    "nanoviews": "^1.1.2",
+    "nanoviews": "^2.0.0",
     "size-limit": "^14.3.0"
   }
 }
