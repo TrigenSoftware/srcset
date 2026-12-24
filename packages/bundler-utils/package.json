@@ -1,7 +1,7 @@
 {
   "name": "@srcset/bundler-utils",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Shared utilities for srcset bundler integrations: import query parsing and module code generation.",
   "author": {
     "name": "Dan Onoshko",

@@ -1,7 +1,7 @@
 {
   "name": "@srcset/svelte",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Svelte components for responsive images: Picture and Image.",
   "author": {
     "name": "Dan Onoshko",

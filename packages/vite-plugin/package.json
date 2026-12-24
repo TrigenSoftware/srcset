@@ -1,7 +1,7 @@
 {
   "name": "@srcset/vite-plugin",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Vite plugin for generating responsive images.",
   "author": {
     "name": "Dan Onoshko",

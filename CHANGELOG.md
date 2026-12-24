@@ -3,6 +3,23 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/srcset/compare/v1.1.0...v2.0.0) (2026-12-24)
+
+### ⚠ BREAKING CHANGES
+
+* **nanoviews:** the `nanoviews` peer dependency is 2 or newer,
+  Nanoviews 1 is not supported any more.
+
+### Features
+
+* **nanoviews:** require Nanoviews 2 ([#81](https://github.com/TrigenSoftware/srcset/issues/81)) ([f5dd00d](https://github.com/TrigenSoftware/srcset/commit/f5dd00db64f7b4c58ab61c4319ec4a71986b93e3))
+* **runtime,react,preact,svelte,nanoviews:** mark an image that failed to load with `data-failed` ([#76](https://github.com/TrigenSoftware/srcset/issues/76)) ([a322ef3](https://github.com/TrigenSoftware/srcset/commit/a322ef3df0c8f5ba1edf679b6cd3a9d55c4d02f1)), closes [#74](https://github.com/TrigenSoftware/srcset/issues/74)
+
+### Bug Fixes
+
+* **runtime,preact,svelte,nanoviews:** respect lazy loading and download one file in Safari ([#75](https://github.com/TrigenSoftware/srcset/issues/75)) ([301635a](https://github.com/TrigenSoftware/srcset/commit/301635a5a83fde0cd63f941a10fad620cbca0cc4))
+* **svelte:** keep the component types with `moduleResolution: nodenext` ([#82](https://github.com/TrigenSoftware/srcset/issues/82)) ([a14b6ea](https://github.com/TrigenSoftware/srcset/commit/a14b6ea60d8755d68a3b2fb77358ebbf6c2631c4))
+
 ## [1.1.0](https://github.com/TrigenSoftware/srcset/compare/v1.0.0...v1.1.0) (2026-12-06)
 
 ### Features

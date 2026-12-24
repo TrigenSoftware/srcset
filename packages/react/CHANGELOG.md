@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/srcset/compare/v1.0.0...v2.0.0) (2026-12-24)
+
+### Features
+
+* mark an image that failed to load with `data-failed` ([#76](https://github.com/TrigenSoftware/srcset/issues/76)) ([a322ef3](https://github.com/TrigenSoftware/srcset/commit/a322ef3df0c8f5ba1edf679b6cd3a9d55c4d02f1)), closes [#74](https://github.com/TrigenSoftware/srcset/issues/74)
+
 ## 1.0.0 (2026-09-03)
 
 ### Features
