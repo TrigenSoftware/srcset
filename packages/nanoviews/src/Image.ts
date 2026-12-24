@@ -110,10 +110,7 @@ export const Image = component$(({
 
   return img({
     ...props,
-    ref(element) {
-      $element(element)
-      ref?.(element)
-    },
+    ref: [$element, ref],
     onLoad(event) {
       $outcome(true)
       onLoad?.(event)

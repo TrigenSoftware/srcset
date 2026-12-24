@@ -90,7 +90,7 @@ Needs `svelte` 5 or newer and `@srcset/runtime` - both are peer dependencies.
 </TabItem>
 <TabItem label="Nanoviews">
 
-Needs `nanoviews` 1 or newer and `@srcset/runtime` - both are peer dependencies.
+Needs `nanoviews` 2 or newer and `@srcset/runtime` - both are peer dependencies.
 
 <Tabs syncKey="package-manager">
   <TabItem label="pnpm">
@@ -512,7 +512,7 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `ref`, `
 
 - **A plain value or a signal.** Every prop takes either, like an attribute of a nanoviews element. A signal of `src`, `srcSet` or `priority` updates the `<img>` in place, and a signal of `srcSet` given to `Picture` keeps one `<source>` per mime type and updates it in place.
 - **Children in the second call.** `Picture` takes its children the way an element does: `Picture({ srcSet, sizes })(Image({ ... }))`.
-- **`ref`.** It takes a callback or a writable signal, as on an element: it gets the `<img>` once it is built, and `null` once it is unmounted.
+- **`ref`.** It takes a callback, a writable signal or a list of them, as on an element: each gets the `<img>` once it is built, and `null` once it is unmounted.
 - Prop names are the nanoviews ones: `class`, `fetchPriority`, `onLoad`. `style` is an object or an accessor of one, and the placeholder background is merged into it.
 - To reset the placeholder for a new source, rebuild the image with a `swap_` block:
 

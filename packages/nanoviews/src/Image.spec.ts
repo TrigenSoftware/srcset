@@ -241,7 +241,7 @@ describe('nanoviews', () => {
 
     it('should pass class and ref through', () => {
       const $image = signal<HTMLImageElement | null>(null)
-      const { destroy } = render(Image({
+      const { unmount } = render(Image({
         ref: $image,
         class: 'hero',
         alt: 'photo',
@@ -251,9 +251,28 @@ describe('nanoviews', () => {
       expect(screen.getByAltText('photo')).toHaveClass('hero')
       expect($image()).toBeInstanceOf(HTMLImageElement)
 
-      destroy()
+      unmount()
 
       expect($image()).toBeNull()
+    })
+
+    it('should pass a list of refs through', () => {
+      const $image = signal<HTMLImageElement | null>(null)
+      const onRef = vi.fn()
+      const { unmount } = render(Image({
+        ref: [$image, onRef],
+        alt: 'photo',
+        src: createSrc('jpg', 640)
+      }))
+      const image = screen.getByAltText('photo')
+
+      expect($image()).toBe(image)
+      expect(onRef).toHaveBeenCalledExactlyOnceWith(image)
+
+      unmount()
+
+      expect($image()).toBeNull()
+      expect(onRef).toHaveBeenLastCalledWith(null)
     })
 
     describe('failed load', () => {
