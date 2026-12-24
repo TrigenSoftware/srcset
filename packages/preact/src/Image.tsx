@@ -98,20 +98,8 @@ export function Image({
   const failed = outcome === source
   const pending = !failed && outcome !== true
   const showPlaceholder = Boolean(placeholder) && pending
-  const onLoadCallback = useCallback(
-    (event: TargetedEvent<HTMLImageElement>) => {
-      setOutcome(true)
-      onLoad?.(event)
-    },
-    [onLoad]
-  )
-  const onErrorCallback = useCallback(
-    (event: TargetedEvent<HTMLImageElement>) => {
-      setOutcome(source)
-      onError?.(event)
-    },
-    [onError, source]
-  )
+  // A callback ref that changes is called again, and the consumer's `imgRef` with it:
+  // keep it while `imgRef` is the same.
   const refCallback = useCallback(
     (node: HTMLImageElement | null) => {
       imageRef.current = node
@@ -149,8 +137,14 @@ export function Image({
       fetchpriority={priority ? 'high' : fetchPriority}
       data-loading={pending ? '' : undefined}
       data-failed={failed ? '' : undefined}
-      onLoad={onLoadCallback}
-      onError={onErrorCallback}
+      onLoad={(event: TargetedEvent<HTMLImageElement>) => {
+        setOutcome(true)
+        onLoad?.(event)
+      }}
+      onError={(event: TargetedEvent<HTMLImageElement>) => {
+        setOutcome(source)
+        onError?.(event)
+      }}
       style={showPlaceholder
         ? {
           backgroundImage: `url(${placeholder})`,
