@@ -147,7 +147,7 @@ srcset({
 
 `format` is `'webp'` or `'jpg'`; `width` is a positive integer, and a value above the source width is capped rather than upscaled. The placeholder is never emitted as a file: it is a string constant in the module, dropped from the bundle when nothing imports it, so enabling it project-wide adds nothing to the bundle until it is used. It is still encoded at build time, alongside the other variants and through the same disk cache.
 
-The [components](/components/) show it as a background until the image loads. By hand it is a css `background-image`, swapped out in the `load` handler of the image.
+The [components](/components/) show it as a background until the image loads or fails. By hand it is a css `background-image`, swapped out in the `load` handler of the image.
 
 ## Tree-shaking
 

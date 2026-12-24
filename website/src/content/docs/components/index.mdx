@@ -243,7 +243,7 @@ An image module built with three formats and two widths, rendered as above, prod
 </picture>
 ```
 
-That is the markup of the first render: `data-loading` sits on the `<img>` until the load event fires, with or without a placeholder. `srcset` and `src` always come last: a browser may start the request as soon as `src` is set, so `loading`, `fetchpriority`, `sizes` and everything else that shapes it goes first.
+That is the markup of the first render: `data-loading` sits on the `<img>` until the image loads or fails, with or without a placeholder. `srcset` and `src` always come last: a browser may start the request as soon as `src` is set, so `loading`, `fetchpriority`, `sizes` and everything else that shapes it goes first.
 
 ## Why not build the srcset by hand
 
@@ -300,7 +300,17 @@ img {
 
 The background is set with `background-size: cover`, and your own `style` is merged after it, so a background of your own wins. On the server the state is always "loading", so the blurred preview is part of the SSR markup; on mount the components check the element's `complete` and `naturalWidth`, so a cached image skips the placeholder entirely instead of flashing it after hydration.
 
-The placeholder is shown **once per mount**. Swapping `src` on a mounted `Image` keeps the loaded state, so the new image appears without a preview - remount the component instead: a `key` in React and Preact, a `{#key}` block in Svelte, a `swap_` block in Nanoviews. All three are in the reference below.
+When the image fails to load, the placeholder goes away and `data-failed` takes the place of `data-loading`:
+
+```css
+img[data-failed] {
+  background: #e5e7eb;
+}
+```
+
+Style a failed image rather than hide it: `display: none` and `visibility: hidden` take its `alt` text away too, for screen readers as well. A failure is also found on mount, where your own `onError` would miss it: React and Preact do not replay an event that fired before hydration.
+
+The placeholder is shown **once per mount**. Swapping `src` on a mounted `Image` keeps the loaded state, so the new image appears without a preview - remount the component instead: a `key` in React and Preact, a `{#key}` block in Svelte, a `swap_` block in Nanoviews. All three are in the reference below. Only a failed image starts over by itself: a new `src` or `srcSet` brings `data-loading` and the placeholder back.
 
 ## Size without layout shift
 
@@ -358,7 +368,7 @@ Every other prop goes to the `<picture>` element - `className`, `style`, `id`, e
 | --- | --- | --- |
 | `src` | `SrcSetEntry` | Variant for the `src` attribute and the intrinsic size. |
 | `srcSet` | `SrcSetEntry[] \| string` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
-| `placeholder` | `string` | Data-url shown as a background until the image loads. |
+| `placeholder` | `string` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `boolean` | Eager loading and `fetchpriority="high"`. |
 
 Every other prop goes to the `<img>`: `alt`, `sizes`, `className`, `style`, `ref`, `onLoad`, `crossOrigin`, `referrerPolicy` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.
@@ -399,7 +409,7 @@ Every other prop goes to the `<picture>` element - `class` or `className`, `styl
 | --- | --- | --- |
 | `src` | `SrcSetEntry` | Variant for the `src` attribute and the intrinsic size. |
 | `srcSet` | `SrcSetEntry[] \| string` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
-| `placeholder` | `string` | Data-url shown as a background until the image loads. |
+| `placeholder` | `string` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `boolean` | Eager loading and `fetchpriority="high"`. |
 | `style` | `CSSProperties` | Inline styles, merged with the placeholder background. An object, not a string. |
 | `imgRef` | `Ref<HTMLImageElement>` | Ref to the `<img>` element. |
@@ -442,7 +452,7 @@ Every other prop goes to the `<picture>` element - `class`, `style`, `id`, event
 | --- | --- | --- |
 | `src` | `SrcSetEntry` | Variant for the `src` attribute and the intrinsic size. |
 | `srcSet` | `SrcSetEntry[] \| string` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
-| `placeholder` | `string` | Data-url shown as a background until the image loads. |
+| `placeholder` | `string` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `boolean` | Eager loading and `fetchpriority="high"`. |
 | `ref` | `HTMLImageElement \| null` | The `<img>` element, bindable. |
 
@@ -493,7 +503,7 @@ The children go to the second call, `Picture(props)(...children)`, and are requi
 | --- | --- | --- |
 | `src` | `Signalish<SrcSetEntry>` | Variant for the `src` attribute and the intrinsic size. |
 | `srcSet` | `Signalish<SrcSetEntry[] \| string>` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
-| `placeholder` | `Signalish<string>` | Data-url shown as a background until the image loads. |
+| `placeholder` | `Signalish<string>` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `Signalish<boolean>` | Eager loading and `fetchpriority="high"`. |
 
 Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `ref`, `onLoad` and the rest. `loading` defaults to `lazy` and `decoding` to `async`; both, and an explicit `width` / `height` pair, override the defaults.

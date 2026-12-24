@@ -7,7 +7,8 @@ import {
 import {
   render,
   screen,
-  fireEvent
+  fireEvent,
+  waitFor
 } from '@testing-library/svelte'
 import Image from './Image.svelte'
 import RefHolder from '../test/RefHolder.svelte'
@@ -226,6 +227,145 @@ describe('svelte', () => {
       })
 
       expect(screen.getByAltText('photo')).toHaveClass('hero')
+    })
+
+    describe('failed load', () => {
+      it('should replace data-loading with data-failed', async () => {
+        render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640)
+          }
+        })
+
+        const image = screen.getByAltText('photo')
+
+        await fireEvent.error(image)
+
+        expect(image).toHaveAttribute('data-failed')
+        expect(image).not.toHaveAttribute('data-loading')
+      })
+
+      it('should drop placeholder', async () => {
+        render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640),
+            placeholder: 'data:image/webp;base64,abc'
+          }
+        })
+
+        const image = screen.getByAltText('photo')
+
+        await fireEvent.error(image)
+
+        expect(image.style.backgroundImage).toBe('')
+      })
+
+      it('should call onerror prop', async () => {
+        const onerror = vi.fn()
+
+        render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640),
+            onerror
+          }
+        })
+
+        await fireEvent.error(screen.getByAltText('photo'))
+
+        expect(onerror).toHaveBeenCalledOnce()
+      })
+
+      it('should stay when rendered again with the same source', async () => {
+        const { rerender } = render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640)
+          }
+        })
+        const image = screen.getByAltText('photo')
+
+        await fireEvent.error(image)
+        await rerender({
+          src: createSrc('jpg', 640)
+        })
+
+        expect(image).toHaveAttribute('data-failed')
+      })
+
+      it('should start over for a new source', async () => {
+        const { rerender } = render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640),
+            placeholder: 'data:image/webp;base64,abc'
+          }
+        })
+        const image = screen.getByAltText('photo')
+
+        await fireEvent.error(image)
+        await rerender({
+          src: createSrc('jpg', 320)
+        })
+
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).toHaveAttribute('data-loading')
+        expect(image.style.backgroundImage).toBe('url("data:image/webp;base64,abc")')
+      })
+
+      it('should start over when onerror sets a new source', async () => {
+        const { rerender } = render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640),
+            onerror: () => {
+              void rerender({
+                src: createSrc('jpg', 320)
+              })
+            }
+          }
+        })
+        const image = screen.getByAltText('photo')
+
+        await fireEvent.error(image)
+
+        expect(image).toHaveAttribute('src', '/images/image@320w.jpg')
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).toHaveAttribute('data-loading')
+      })
+
+      it('should end when the browser loads another candidate', async () => {
+        render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640),
+            srcSet: createSrcSet('jpg', [320, 640])
+          }
+        })
+
+        const image = screen.getByAltText('photo')
+
+        await fireEvent.error(image)
+        await fireEvent.load(image)
+
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).not.toHaveAttribute('data-loading')
+      })
+
+      it('should be found when it happened before hydration', async () => {
+        vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true)
+        vi.spyOn(HTMLImageElement.prototype, 'decode').mockRejectedValue(new Error('EncodingError'))
+        render(Image, {
+          props: {
+            alt: 'photo',
+            src: createSrc('jpg', 640)
+          }
+        })
+
+        await waitFor(() => expect(screen.getByAltText('photo')).toHaveAttribute('data-failed'))
+      })
     })
   })
 })
