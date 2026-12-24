@@ -42,9 +42,9 @@
     "exports": {
       "./package.json": "./package.json",
       ".": {
-        "types": "./dist/index.d.ts",
-        "svelte": "./dist/index.js",
-        "default": "./dist/index.js"
+        "types": "./dist/types/index.d.ts",
+        "svelte": "./dist/src/index.js",
+        "default": "./dist/src/index.js"
       }
     },
     "directory": "package",
@@ -75,14 +75,14 @@
   },
   "devDependencies": {
     "@srcset/runtime": "workspace:^",
-    "@sveltejs/package": "^3.0.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@sveltejs/package": "^4.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/svelte": "^5.4.2",
     "happy-dom": "^21.0.4",
-    "svelte": "^5.60.2",
-    "svelte-check": "^4.7.9",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
     "typescript": "^6.0.3"
   }
 }
