@@ -67,9 +67,12 @@
   and async decoding by default, optional blur-up placeholder.
 -->
 
+<!--
+  A browser may start the request as soon as `src` is set:
+  everything that shapes it goes first.
+-->
 <img
   {...props}
-  {...imageProps}
   bind:this={ref}
   width={intrinsic ? src?.width : width}
   height={intrinsic ? src?.height : height}
@@ -84,4 +87,6 @@
   style={showPlaceholder
     ? `background-image:url(${placeholder});background-size:cover;${style ?? ''}`
     : style}
+  srcset={imageProps.srcSet}
+  src={imageProps.src}
 />

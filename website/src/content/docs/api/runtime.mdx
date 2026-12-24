@@ -10,7 +10,7 @@ head:
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components'
 
-`@srcset/runtime` is the only part of srcset that reaches the browser: it turns generated variants into DOM attributes. Zero dependencies, tree-shakable, and the whole public surface is tested against a 1 kB budget.
+`@srcset/runtime` is the only part of srcset that reaches the browser: it turns generated variants into DOM attributes. Zero dependencies, tree-shakable, and the whole public surface is tested to stay under 1 kB.
 
 Everything else in the project speaks its language: the [image modules](/getting-started/image-modules/) of the bundler integrations, the [baked modules](/integrations/baking/) of the cli and the [proxy adapters](/proxies/) all produce arrays of `SrcSetEntry`, and the [framework components](/components/) are built on the two functions below.
 
@@ -70,8 +70,8 @@ import { src, srcSet } from './photo.jpg'
 
 getImageProps(src, srcSet)
 // {
-//   src: '/photo.jpg',
-//   srcSet: '/photo.jpg 1200w, /photo@600w.jpg 600w'
+//   srcSet: '/photo.jpg 1200w, /photo@600w.jpg 600w',
+//   src: '/photo.jpg'
 // }
 ```
 
@@ -79,6 +79,7 @@ The `srcSet` string holds **only the variants of the `src` format**. A single `<
 
 The rest of the behaviour:
 
+- **`srcSet` comes before `src`,** and the result belongs after the other attributes. A browser may start the request as soon as `src` is set: with `src` ahead of `srcSet` and `loading`, Safari downloads two files and ignores `loading="lazy"`.
 - **A `srcSet` that would duplicate `src` is omitted.** With one variant of the `src` format there is nothing to choose from, so the result is just `{ src }` and the markup stays clean.
 - **A ready string passes through.** `getImageProps(src, '/photo.jpg 1x, /photo@2x.jpg 2x')` returns it untouched as the `srcSet`, next to the `src` url, which is how a component accepts both an array and a hand-written `srcset`.
 - **Without `src`** the whole set becomes the `srcSet` string, formats included - for a `<source>`-like case where the caller has already narrowed the set.
@@ -130,9 +131,9 @@ export function Photo() {
         />
       ))}
       <img
-        {...getImageProps(src, srcSet)}
         sizes={sizes}
         alt='A photo'
+        {...getImageProps(src, srcSet)}
       />
     </picture>
   )

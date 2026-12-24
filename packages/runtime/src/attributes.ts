@@ -49,6 +49,8 @@ export interface ImageSrcProps {
  * Make `src` and `srcSet` attribute values for the `<img>` element.
  * The `srcSet` string is built from the variants of the `src` format
  * and omitted when it duplicates the `src` url.
+ * `srcSet` goes before `src`, and both go after the other attributes of the element:
+ * a browser may start the request as soon as `src` is set.
  * @param src - Image variant for the `src` attribute.
  * @param srcSet - Set of image variants or a ready `srcset` string.
  * @returns `src` and `srcSet` attribute values.
@@ -57,8 +59,8 @@ export function getImageProps(src: SrcSetEntry | undefined, srcSet: SrcSetEntry[
   if (typeof srcSet === 'string') {
     return src
       ? {
-        src: src.url,
-        srcSet
+        srcSet,
+        src: src.url
       }
       : {
         srcSet
@@ -80,8 +82,8 @@ export function getImageProps(src: SrcSetEntry | undefined, srcSet: SrcSetEntry[
 
     if (srcSetString && srcSetString !== src.url) {
       return {
-        src: src.url,
-        srcSet: srcSetString
+        srcSet: srcSetString,
+        src: src.url
       }
     }
   }

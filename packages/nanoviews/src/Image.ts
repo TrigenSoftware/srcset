@@ -113,14 +113,14 @@ export const Image = component$(({
     },
     width: () => $size().width,
     height: () => $size().height,
-    // Attributes apply in key order, and a browser may start the request
-    // as soon as `src` is set: everything that shapes it goes first.
     loading: when(priority, 'eager', or(loading, 'lazy')),
     decoding: or(decoding, 'async'),
     fetchPriority: when(priority, 'high', fetchPriority),
-    src: () => $imageProps().src,
-    srcSet: () => $imageProps().srcSet,
     'data-loading': () => ($loaded() ? undefined : ''),
-    style: $imageStyle
+    style: $imageStyle,
+    // Attributes apply in key order, and a browser may start the request
+    // as soon as `src` is set: everything that shapes it goes first.
+    srcSet: () => $imageProps().srcSet,
+    src: () => $imageProps().src
   })
 })

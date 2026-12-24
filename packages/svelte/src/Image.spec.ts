@@ -147,6 +147,21 @@ describe('svelte', () => {
       expect(image).toHaveAttribute('fetchpriority', 'high')
     })
 
+    it('should set attributes that shape the request before src', () => {
+      render(Image, {
+        props: {
+          alt: 'photo',
+          priority: true,
+          sizes: '100vw',
+          src: createSrc('jpg', 640),
+          srcSet: createSrcSet('jpg', [320, 640]),
+          placeholder: 'data:image/webp;base64,abc'
+        }
+      })
+
+      expect(screen.getByAltText('photo').getAttributeNames().slice(-2)).toEqual(['srcset', 'src'])
+    })
+
     it('should show placeholder background until load', async () => {
       render(Image, {
         props: {

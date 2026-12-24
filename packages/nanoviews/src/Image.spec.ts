@@ -156,16 +156,13 @@ describe('nanoviews', () => {
       render(Image({
         alt: 'photo',
         priority: true,
+        sizes: '100vw',
         src: createSrc('jpg', 640),
-        srcSet: createSrcSet('jpg', [320, 640])
+        srcSet: createSrcSet('jpg', [320, 640]),
+        placeholder: 'data:image/webp;base64,abc'
       }))
 
-      const names = screen.getByAltText('photo').getAttributeNames()
-      const srcIndex = names.indexOf('src')
-
-      expect(names.indexOf('loading')).toBeLessThan(srcIndex)
-      expect(names.indexOf('fetchpriority')).toBeLessThan(srcIndex)
-      expect(names.indexOf('srcset')).toBeGreaterThan(srcIndex)
+      expect(screen.getByAltText('photo').getAttributeNames().slice(-2)).toEqual(['srcset', 'src'])
     })
 
     it('should show placeholder background until load', () => {

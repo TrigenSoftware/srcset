@@ -311,18 +311,18 @@ export function Hero() {
         />
       ))}
       <img
-        {...getImageProps(src, srcSet)}
         sizes={sizes}
         width={src.width}
         height={src.height}
         alt='A cat on a windowsill'
+        {...getImageProps(src, srcSet)}
       />
     </picture>
   )
 }
 ```
 
-`getSourceProps` groups the variants by mime type and orders the groups avif, webp, then the rest, so the browser takes the best format it supports. `getImageProps` builds the `srcset` of the `<img>` from the variants of the `src` format only - the fallback for a browser that skipped every `<source>`.
+`getSourceProps` groups the variants by mime type and orders the groups avif, webp, then the rest, so the browser takes the best format it supports. `getImageProps` builds the `srcset` of the `<img>` from the variants of the `src` format only - the fallback for a browser that skipped every `<source>`. Its result goes last: a browser may start the request as soon as `src` is set.
 
 ## 6. Verify
 

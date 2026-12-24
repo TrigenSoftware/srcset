@@ -100,7 +100,6 @@ export function Image({
   return (
     <img
       {...props}
-      {...imageProps}
       ref={refCallback}
       width={finalWidth}
       height={finalHeight}
@@ -116,6 +115,10 @@ export function Image({
           ...style
         }
         : style}
+      // A browser may start the request as soon as `src` is set:
+      // everything that shapes it goes first.
+      srcSet={imageProps.srcSet}
+      src={imageProps.src}
     />
   )
 }
