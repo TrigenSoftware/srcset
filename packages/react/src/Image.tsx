@@ -1,7 +1,6 @@
 'use client'
 import {
   type ComponentProps,
-  type ReactEventHandler,
   type Ref,
   type RefCallback,
   useCallback,
@@ -79,20 +78,8 @@ export function Image({
   const failed = outcome === source
   const pending = !failed && outcome !== true
   const showPlaceholder = Boolean(placeholder) && pending
-  const onLoadCallback = useCallback<ReactEventHandler<HTMLImageElement>>(
-    (event) => {
-      setOutcome(true)
-      onLoad?.(event)
-    },
-    [onLoad]
-  )
-  const onErrorCallback = useCallback<ReactEventHandler<HTMLImageElement>>(
-    (event) => {
-      setOutcome(source)
-      onError?.(event)
-    },
-    [onError, source]
-  )
+  // A callback ref that changes is called again, and the consumer's `ref` with it:
+  // keep it while `ref` is the same.
   const refCallback = useCallback<RefCallback<HTMLImageElement>>(
     (node) => {
       imageRef.current = node
@@ -129,8 +116,14 @@ export function Image({
       fetchPriority={priority ? 'high' : fetchPriority}
       data-loading={pending ? '' : undefined}
       data-failed={failed ? '' : undefined}
-      onLoad={onLoadCallback}
-      onError={onErrorCallback}
+      onLoad={(event) => {
+        setOutcome(true)
+        onLoad?.(event)
+      }}
+      onError={(event) => {
+        setOutcome(source)
+        onError?.(event)
+      }}
       style={showPlaceholder
         ? {
           backgroundImage: `url(${placeholder})`,
