@@ -7,10 +7,13 @@ import type {
 } from 'preact'
 import {
   useCallback,
+  useLayoutEffect,
+  useRef,
   useState
 } from 'preact/hooks'
 import {
   type SrcSetEntry,
+  checkImageLoad,
   getImageProps
 } from '@srcset/runtime'
 
@@ -46,8 +49,8 @@ export interface ImageProps extends Omit<ImgAttributes, 'src' | 'srcSet' | 'srcs
    */
   srcSet?: SrcSetEntry[] | string
   /**
-   * Data-url shown as a background until the image loads.
-   * Shown once per mount: remount with a `key` for a new image source.
+   * Data-url shown as a background until the image loads or fails.
+   * Once loaded, it does not come back: remount with a `key` for a new image source.
    */
   placeholder?: string
   /**
@@ -82,25 +85,36 @@ export function Image({
   fetchPriority,
   style,
   onLoad,
+  onError,
   imgRef,
   ...props
 }: ImageProps) {
-  const [loaded, setLoaded] = useState(false)
+  // `true` once the image is loaded, or the source that failed to load:
+  // a new source has not failed yet.
+  const [outcome, setOutcome] = useState<string | true>()
+  const imageRef = useRef<HTMLImageElement>(null)
   const imageProps = getImageProps(src, srcSet)
-  const showPlaceholder = Boolean(placeholder) && !loaded
+  const source = `${imageProps.src} ${imageProps.srcSet}`
+  const failed = outcome === source
+  const pending = !failed && outcome !== true
+  const showPlaceholder = Boolean(placeholder) && pending
   const onLoadCallback = useCallback(
     (event: TargetedEvent<HTMLImageElement>) => {
-      setLoaded(true)
+      setOutcome(true)
       onLoad?.(event)
     },
     [onLoad]
   )
-  // The load event may have fired before hydration for cached images.
+  const onErrorCallback = useCallback(
+    (event: TargetedEvent<HTMLImageElement>) => {
+      setOutcome(source)
+      onError?.(event)
+    },
+    [onError, source]
+  )
   const refCallback = useCallback(
     (node: HTMLImageElement | null) => {
-      if (node?.complete && node.naturalWidth > 0) {
-        setLoaded(true)
-      }
+      imageRef.current = node
 
       return applyRef(imgRef, node)
     },
@@ -116,6 +130,13 @@ export function Image({
     finalHeight = src.height
   }
 
+  // The load or error event may have fired before hydration.
+  useLayoutEffect(() => {
+    checkImageLoad(imageRef.current, (loaded) => {
+      setOutcome(loaded || source)
+    })
+  }, [source])
+
   return (
     // @ts-expect-error - Preact 11 types `<img>` props as a union that ties `role` to `alt`, `title` and ARIA labels, forwarded props are checked by `ImageProps`
     <img
@@ -126,8 +147,10 @@ export function Image({
       loading={priority ? 'eager' : loading ?? 'lazy'}
       decoding={decoding ?? 'async'}
       fetchpriority={priority ? 'high' : fetchPriority}
-      data-loading={loaded ? undefined : ''}
+      data-loading={pending ? '' : undefined}
+      data-failed={failed ? '' : undefined}
       onLoad={onLoadCallback}
+      onError={onErrorCallback}
       style={showPlaceholder
         ? {
           backgroundImage: `url(${placeholder})`,

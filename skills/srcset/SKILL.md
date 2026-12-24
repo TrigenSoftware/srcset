@@ -82,7 +82,7 @@ Rules that matter:
 - **`srcSet` goes to both.** `Picture` splits it into a `<source>` per format; `Image` narrows it to the format of `src` for the fallback `<img>`. Given only to `Picture`, the `<img>` is left with one fixed url, and a browser that falls through to it downloads the full sized file on a phone.
 - **`src` goes to `Image` only.** It selects the fallback format, supplies the `src` attribute, and gives the intrinsic `width`/`height` that hold the layout still. `Picture` has no `src` prop.
 - **`sizes` goes to both.** The `sizes` of an `<img>` does not apply to a selected `<source>`.
-- **`placeholder`** is shown as a background until the image loads, once per mount. For a new image source, remount: a `key` in React and Preact, a `{#key}` block in Svelte, a `swap_` block in Nanoviews.
+- **`placeholder`** is shown as a background until the image loads or fails, once per mount. The `<img>` carries `data-loading` until then and `data-failed` after a failure: style by these, no `onLoad` or `onError` state is needed. For a new image source, remount: a `key` in React and Preact, a `{#key}` block in Svelte, a `swap_` block in Nanoviews.
 - **`priority`** switches `loading="lazy"` to `eager` with `fetchpriority="high"`, for the one image that is the largest contentful paint. None of the packages preloads, so it is safe inside a `Picture`; a real preload is a `<link rel="preload">` you add yourself, pointed at the format the browser will take.
 - **`Image` alone**, without a `Picture`, is the right call when the rule generates one format: it still carries the widths.
 

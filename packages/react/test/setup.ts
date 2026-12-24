@@ -1,7 +1,17 @@
 import '@testing-library/jest-dom/vitest'
-import { afterEach } from 'vitest'
+import {
+  vi,
+  beforeEach,
+  afterEach
+} from 'vitest'
 import { cleanup } from '@testing-library/react'
+
+beforeEach(() => {
+  // happy-dom loads no images, but reports them as complete.
+  vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(false)
+})
 
 afterEach(() => {
   cleanup()
+  vi.restoreAllMocks()
 })

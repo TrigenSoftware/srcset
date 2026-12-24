@@ -7,9 +7,11 @@ import {
 import {
   render,
   screen,
-  fireEvent
+  fireEvent,
+  waitFor
 } from '@testing-library/preact'
 import { createRef } from 'preact'
+import { useState } from 'preact/hooks'
 import { Image } from './Image.tsx'
 import {
   createSrc,
@@ -137,6 +139,27 @@ describe('preact', () => {
       expect(imgRef).toHaveBeenCalledOnce()
     })
 
+    it('should not call the ref again for a new source', () => {
+      const imgRef = vi.fn()
+      const { rerender } = render(
+        <Image
+          imgRef={imgRef}
+          alt='photo'
+          src={createSrc('jpg', 640)}
+        />
+      )
+
+      rerender(
+        <Image
+          imgRef={imgRef}
+          alt='photo'
+          src={createSrc('jpg', 320)}
+        />
+      )
+
+      expect(imgRef).toHaveBeenCalledOnce()
+    })
+
     it('should be lazy with async decoding by default', () => {
       render(
         <Image
@@ -256,6 +279,157 @@ describe('preact', () => {
 
       expect(screen.getByAltText('photo')).toHaveClass('hero')
       expect(ref.current).toBeInstanceOf(HTMLImageElement)
+    })
+
+    describe('failed load', () => {
+      it('should replace data-loading with data-failed', () => {
+        render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+          />
+        )
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+
+        expect(image).toHaveAttribute('data-failed')
+        expect(image).not.toHaveAttribute('data-loading')
+      })
+
+      it('should drop placeholder', () => {
+        render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+            placeholder='data:image/webp;base64,abc'
+          />
+        )
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+
+        expect(image.style.backgroundImage).toBe('')
+      })
+
+      it('should call onError prop', () => {
+        const onError = vi.fn()
+
+        render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+            onError={onError}
+          />
+        )
+
+        fireEvent.error(screen.getByAltText('photo'))
+
+        expect(onError).toHaveBeenCalledOnce()
+      })
+
+      it('should stay when rendered again with the same source', () => {
+        const { rerender } = render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+          />
+        )
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+        rerender(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+          />
+        )
+
+        expect(image).toHaveAttribute('data-failed')
+      })
+
+      it('should start over for a new source', () => {
+        const { rerender } = render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+            placeholder='data:image/webp;base64,abc'
+          />
+        )
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+        rerender(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 320)}
+            placeholder='data:image/webp;base64,abc'
+          />
+        )
+
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).toHaveAttribute('data-loading')
+        expect(image.style.backgroundImage).toBe('url("data:image/webp;base64,abc")')
+      })
+
+      it('should start over when onError sets a new source', () => {
+        function Photo() {
+          const [src, setSrc] = useState(createSrc('jpg', 640))
+
+          return (
+            <Image
+              alt='photo'
+              src={src}
+              onError={() => setSrc(createSrc('jpg', 320))}
+            />
+          )
+        }
+
+        render(
+          <Photo/>
+        )
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+
+        expect(image).toHaveAttribute('src', '/images/image@320w.jpg')
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).toHaveAttribute('data-loading')
+      })
+
+      it('should end when the browser loads another candidate', () => {
+        render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+            srcSet={createSrcSet('jpg', [320, 640])}
+          />
+        )
+
+        const image = screen.getByAltText('photo')
+
+        fireEvent.error(image)
+        fireEvent.load(image)
+
+        expect(image).not.toHaveAttribute('data-failed')
+        expect(image).not.toHaveAttribute('data-loading')
+      })
+
+      it('should be found when it happened before hydration', async () => {
+        vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockReturnValue(true)
+        vi.spyOn(HTMLImageElement.prototype, 'decode').mockRejectedValue(new Error('EncodingError'))
+        render(
+          <Image
+            alt='photo'
+            src={createSrc('jpg', 640)}
+          />
+        )
+
+        await waitFor(() => expect(screen.getByAltText('photo')).toHaveAttribute('data-failed'))
+      })
     })
   })
 })
