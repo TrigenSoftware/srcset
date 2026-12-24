@@ -103,7 +103,7 @@ import { getImageProps, getSourceProps } from '@srcset/runtime'
 import { src, srcSet } from './photo.jpg'
 
 const sources = getSourceProps(srcSet)            // [{ type, srcSet }] per format
-const imageProps = getImageProps(src, srcSet)     // { src, srcSet } for the <img>
+const imageProps = getImageProps(src, srcSet)     // { srcSet, src } for the <img>, spread it after the other attributes
 ```
 
 `getSourceProps` groups by mime type and orders avif, then webp, then the rest. `getImageProps` filters the set to the format of `src`, and omits `srcSet` when it would duplicate the url. Which comes out as:

@@ -239,11 +239,11 @@ An image module built with three formats and two widths, rendered as above, prod
   <source type="image/avif" srcset="/assets/photo@480w.avif 480w, /assets/photo@960w.avif 960w" sizes="(max-width: 48rem) 100vw, 48rem">
   <source type="image/webp" srcset="/assets/photo@480w.webp 480w, /assets/photo@960w.webp 960w" sizes="(max-width: 48rem) 100vw, 48rem">
   <source type="image/jpeg" srcset="/assets/photo@480w.jpg 480w, /assets/photo@960w.jpg 960w" sizes="(max-width: 48rem) 100vw, 48rem">
-  <img alt="A cat on a windowsill" sizes="(max-width: 48rem) 100vw, 48rem" src="/assets/photo@960w.jpg" srcset="/assets/photo@480w.jpg 480w, /assets/photo@960w.jpg 960w" width="960" height="720" loading="lazy" decoding="async" data-loading="">
+  <img alt="A cat on a windowsill" sizes="(max-width: 48rem) 100vw, 48rem" width="960" height="720" loading="lazy" decoding="async" data-loading="" srcset="/assets/photo@480w.jpg 480w, /assets/photo@960w.jpg 960w" src="/assets/photo@960w.jpg">
 </picture>
 ```
 
-That is the markup of the first render: `data-loading` sits on the `<img>` until the load event fires, with or without a placeholder, and the attribute order follows the props.
+That is the markup of the first render: `data-loading` sits on the `<img>` until the load event fires, with or without a placeholder. `srcset` and `src` always come last: a browser may start the request as soon as `src` is set, so `loading`, `fetchpriority`, `sizes` and everything else that shapes it goes first.
 
 ## Why not build the srcset by hand
 
@@ -504,7 +504,6 @@ Every other prop goes to the `<img>`: `alt`, `sizes`, `class`, `style`, `ref`, `
 - **Children in the second call.** `Picture` takes its children the way an element does: `Picture({ srcSet, sizes })(Image({ ... }))`.
 - **`ref`.** It takes a callback or a writable signal, as on an element: it gets the `<img>` once it is built, and `null` once it is unmounted.
 - Prop names are the nanoviews ones: `class`, `fetchPriority`, `onLoad`. `style` is an object or an accessor of one, and the placeholder background is merged into it.
-- **`src` and `srcset` come last.** Nanoviews writes attributes in the order of the props, and a browser may start the request as soon as `src` is set, so `Image` writes `loading`, `fetchpriority` and the size first.
 - To reset the placeholder for a new source, rebuild the image with a `swap_` block:
 
   ```ts
