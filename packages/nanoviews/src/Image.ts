@@ -19,12 +19,13 @@ import {
 
 export interface ImageProps extends Omit<Attributes<'img'>, 'src' | 'srcSet'> {
   /**
-   * Image variant for the `src` attribute and intrinsic size.
+   * Image variant for the `src` attribute and intrinsic size, or a plain url, which has no size.
    */
-  src?: Signalish<SrcSetEntry | undefined>
+  src?: Signalish<SrcSetEntry | string | undefined>
   /**
    * Variants for the `srcset` attribute: array to build a width descriptors string
    * from the variants of the `src` format, or a ready `srcset` string.
+   * A plain url in `src` names no format, so every variant is taken: give it a single format.
    */
   srcSet?: Signalish<SrcSetEntry[] | string | undefined>
   /**
@@ -74,7 +75,7 @@ export const Image = component$(({
 
     // The intrinsic pair applies only as a whole: with a single explicit
     // dimension, filling the other from the variant would skew the ratio.
-    return finalWidth === undefined && finalHeight === undefined && entry
+    return finalWidth === undefined && finalHeight === undefined && entry && typeof entry !== 'string'
       ? {
         width: entry.width,
         height: entry.height

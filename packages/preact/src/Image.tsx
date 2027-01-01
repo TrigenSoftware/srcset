@@ -40,12 +40,13 @@ type ImgAttributes = Omit<ComponentProps<'img'>, ImgNameAttributes> & Pick<AllHT
 
 export interface ImageProps extends Omit<ImgAttributes, 'src' | 'srcSet' | 'srcset' | 'placeholder' | 'style' | 'ref' | 'fetchpriority'> {
   /**
-   * Image variant for the `src` attribute and intrinsic size.
+   * Image variant for the `src` attribute and intrinsic size, or a plain url, which has no size.
    */
-  src?: SrcSetEntry
+  src?: SrcSetEntry | string
   /**
    * Variants for the `srcset` attribute: array to build a width descriptors string
    * from the variants of the `src` format, or a ready `srcset` string.
+   * A plain url in `src` names no format, so every variant is taken: give it a single format.
    */
   srcSet?: SrcSetEntry[] | string
   /**
@@ -113,7 +114,7 @@ export function Image({
 
   // The intrinsic pair applies only as a whole: with a single explicit
   // dimension, filling the other from the variant would skew the ratio.
-  if (width === undefined && height === undefined && src) {
+  if (width === undefined && height === undefined && src && typeof src !== 'string') {
     finalWidth = src.width
     finalHeight = src.height
   }
