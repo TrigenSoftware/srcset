@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.1.1](https://github.com/TrigenSoftware/srcset/compare/v2.1.0...v2.1.1) (2027-01-01)
+
+### Bug Fixes
+
+* **react,preact,svelte,nanoviews:** forbid `data-loading` and `data-failed` in the types of `Image` props ([#87](https://github.com/TrigenSoftware/srcset/issues/87)) ([cb9d403](https://github.com/TrigenSoftware/srcset/commit/cb9d403db77f759cc990cc8026bf8f013682ea40))
+
 ## [2.1.0](https://github.com/TrigenSoftware/srcset/compare/v2.0.0...v2.1.0) (2027-01-01)
 
 ### Features
