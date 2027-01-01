@@ -49,25 +49,28 @@ export interface ImageSrcProps {
  * Make `src` and `srcSet` attribute values for the `<img>` element.
  * The `srcSet` string is built from the variants of the `src` format
  * and omitted when it duplicates the `src` url.
+ * A plain url names no format: the whole set is taken, as without `src`.
  * `srcSet` goes before `src`, and both go after the other attributes of the element:
  * a browser may start the request as soon as `src` is set.
- * @param src - Image variant for the `src` attribute.
+ * @param src - Image variant for the `src` attribute, or a plain url.
  * @param srcSet - Set of image variants or a ready `srcset` string.
  * @returns `src` and `srcSet` attribute values.
  */
-export function getImageProps(src: SrcSetEntry | undefined, srcSet: SrcSetEntry[] | string | undefined): ImageSrcProps {
+export function getImageProps(src: SrcSetEntry | string | undefined, srcSet: SrcSetEntry[] | string | undefined): ImageSrcProps {
+  const url = typeof src === 'string' ? src : src?.url
+
   if (typeof srcSet === 'string') {
-    return src
+    return url
       ? {
         srcSet,
-        src: src.url
+        src: url
       }
       : {
         srcSet
       }
   }
 
-  if (!src) {
+  if (!url) {
     if (srcSet?.length) {
       return {
         srcSet: toSrcSetString(srcSet)
@@ -78,17 +81,17 @@ export function getImageProps(src: SrcSetEntry | undefined, srcSet: SrcSetEntry[
   }
 
   if (srcSet) {
-    const srcSetString = toSrcSetString(filterBy(srcSet, 'format', src.format))
+    const srcSetString = toSrcSetString(typeof src === 'object' ? filterBy(srcSet, 'format', src.format) : srcSet)
 
-    if (srcSetString && srcSetString !== src.url) {
+    if (srcSetString && srcSetString !== url) {
       return {
         srcSet: srcSetString,
-        src: src.url
+        src: url
       }
     }
   }
 
   return {
-    src: src.url
+    src: url
   }
 }

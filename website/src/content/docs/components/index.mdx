@@ -226,6 +226,8 @@ Both components take the same `srcSet` array: `Picture` groups it into `<source>
 
 `Image` works on its own as well: without a `Picture` around it the `<img>` carries the variants of a single format, which is enough when the rule generates only one.
 
+An image without variants, like a file a person has just picked, goes in by its url: `<Image src={url} alt='...'/>`. It loads and fails the same way, but a url tells no size, so reserving the box is up to you.
+
 <Aside type="caution">
 `<picture>` renders nothing without a child `<img>`. `Picture` only builds the `<source>` elements - the element that actually displays an image is the `<img>` inside it, so its children are required and must contain an `Image` or a plain `<img>`.
 </Aside>
@@ -256,7 +258,7 @@ The two attributes look trivial and are not:
 If you render the markup yourself, use `getSourceProps` and `getImageProps` from [`@srcset/runtime`](/api/runtime/) - the components call exactly those.
 
 <Aside>
-`Image` without `src` builds the `srcset` from every variant it is given, whatever their formats. Pass `src` too, or keep such a list to a single format. A ready `srcset` string is also accepted and passed through untouched, which is how [density descriptors](/api/runtime/) get in.
+`Image` without `src`, or with a plain url in it, builds the `srcset` from every variant it is given, whatever their formats. Pass a variant as `src`, or keep such a list to a single format. A ready `srcset` string is also accepted and passed through untouched, which is how [density descriptors](/api/runtime/) get in.
 </Aside>
 
 ## sizes
@@ -366,7 +368,7 @@ Every other prop goes to the `<picture>` element - `className`, `style`, `id`, e
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `src` | `SrcSetEntry` | Variant for the `src` attribute and the intrinsic size. |
+| `src` | `SrcSetEntry \| string` | Variant for the `src` attribute and the intrinsic size - or a plain url, which has no size. |
 | `srcSet` | `SrcSetEntry[] \| string` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
 | `placeholder` | `string` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `boolean` | Eager loading and `fetchpriority="high"`. |
@@ -407,7 +409,7 @@ Every other prop goes to the `<picture>` element - `class` or `className`, `styl
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `src` | `SrcSetEntry` | Variant for the `src` attribute and the intrinsic size. |
+| `src` | `SrcSetEntry \| string` | Variant for the `src` attribute and the intrinsic size - or a plain url, which has no size. |
 | `srcSet` | `SrcSetEntry[] \| string` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
 | `placeholder` | `string` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `boolean` | Eager loading and `fetchpriority="high"`. |
@@ -450,7 +452,7 @@ Every other prop goes to the `<picture>` element - `class`, `style`, `id`, event
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `src` | `SrcSetEntry` | Variant for the `src` attribute and the intrinsic size. |
+| `src` | `SrcSetEntry \| string` | Variant for the `src` attribute and the intrinsic size - or a plain url, which has no size. |
 | `srcSet` | `SrcSetEntry[] \| string` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
 | `placeholder` | `string` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `boolean` | Eager loading and `fetchpriority="high"`. |
@@ -501,7 +503,7 @@ The children go to the second call, `Picture(props)(...children)`, and are requi
 
 | Prop | Type | Description |
 | --- | --- | --- |
-| `src` | `Signalish<SrcSetEntry>` | Variant for the `src` attribute and the intrinsic size. |
+| `src` | `Signalish<SrcSetEntry \| string>` | Variant for the `src` attribute and the intrinsic size - or a plain url, which has no size. |
 | `srcSet` | `Signalish<SrcSetEntry[] \| string>` | Variants for the `srcset` attribute, filtered to the format of `src` - or a ready `srcset` string, used as it is. |
 | `placeholder` | `Signalish<string>` | Data-url shown as a background until the image loads or fails. |
 | `priority` | `Signalish<boolean>` | Eager loading and `fetchpriority="high"`. |

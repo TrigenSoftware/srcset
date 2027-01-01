@@ -57,7 +57,7 @@ The `srcSet` export of an [image module](/getting-started/image-modules/) is a `
 
 ```ts
 getImageProps(
-  src: SrcSetEntry | undefined,
+  src: SrcSetEntry | string | undefined,
   srcSet: SrcSetEntry[] | string | undefined
 ): ImageSrcProps
 ```
@@ -83,6 +83,7 @@ The rest of the behaviour:
 - **A `srcSet` that would duplicate `src` is omitted.** With one variant of the `src` format there is nothing to choose from, so the result is just `{ src }` and the markup stays clean.
 - **A ready string passes through.** `getImageProps(src, '/photo.jpg 1x, /photo@2x.jpg 2x')` returns it untouched as the `srcSet`, next to the `src` url, which is how a component accepts both an array and a hand-written `srcset`.
 - **Without `src`** the whole set becomes the `srcSet` string, formats included - for a `<source>`-like case where the caller has already narrowed the set.
+- **A plain url is accepted as `src`.** `getImageProps('/photo.jpg', undefined)` returns `{ src: '/photo.jpg' }`. A url names no format, so a set next to it is taken whole, as without `src`.
 - **Without either** the result is an empty object, so nothing is rendered rather than an `src=""` that requests the current page.
 
 <Aside type="caution">

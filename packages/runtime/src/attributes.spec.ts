@@ -103,6 +103,35 @@ describe('runtime', () => {
       it('should return empty props without src and srcset', () => {
         expect(getImageProps(undefined, undefined)).toEqual({})
       })
+
+      it('should accept a plain url', () => {
+        expect(getImageProps('/images/photo.jpg', undefined)).toEqual({
+          src: '/images/photo.jpg'
+        })
+      })
+
+      it('should take the whole set for a plain url', () => {
+        const srcSet = [
+          ...createSrcSet('jpg', [320]),
+          ...createSrcSet('webp', [640])
+        ]
+
+        expect(getImageProps('/images/photo.jpg', srcSet)).toEqual({
+          src: '/images/photo.jpg',
+          srcSet: '/images/image@320w.jpg 320w, /images/image@640w.webp 640w'
+        })
+      })
+
+      it('should pass srcset string through with a plain url', () => {
+        expect(getImageProps('/images/photo.jpg', 'custom 2x')).toEqual({
+          src: '/images/photo.jpg',
+          srcSet: 'custom 2x'
+        })
+      })
+
+      it('should return empty props for an empty url', () => {
+        expect(getImageProps('', [])).toEqual({})
+      })
     })
   })
 })

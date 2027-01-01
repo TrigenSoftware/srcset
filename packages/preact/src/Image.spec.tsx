@@ -65,6 +65,22 @@ describe('preact', () => {
       expect(screen.getByAltText('photo')).toHaveAttribute('srcset', 'custom 2x')
     })
 
+    it('should render a plain url without intrinsic size', () => {
+      render(
+        <Image
+          alt='photo'
+          src='/images/photo.jpg'
+        />
+      )
+
+      const image = screen.getByAltText('photo')
+
+      expect(image).toHaveAttribute('src', '/images/photo.jpg')
+      expect(image).not.toHaveAttribute('srcset')
+      expect(image).not.toHaveAttribute('width')
+      expect(image).not.toHaveAttribute('height')
+    })
+
     it('should override intrinsic size with props', () => {
       render(
         <Image

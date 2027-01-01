@@ -2,14 +2,15 @@
   import type { HTMLImgAttributes } from 'svelte/elements'
   import type { SrcSetEntry } from '@srcset/runtime'
 
-  export interface ImageProps extends Omit<HTMLImgAttributes, 'src' | 'srcset'> {
+  export interface ImageProps extends Omit<HTMLImgAttributes, 'src' | 'srcset' | 'children'> {
     /**
-     * Image variant for the `src` attribute and intrinsic size.
+     * Image variant for the `src` attribute and intrinsic size, or a plain url, which has no size.
      */
-    src?: SrcSetEntry
+    src?: SrcSetEntry | string
     /**
      * Variants for the `srcset` attribute: array to build a width descriptors string
      * from the variants of the `src` format, or a ready `srcset` string.
+     * A plain url in `src` names no format, so every variant is taken: give it a single format.
      */
     srcSet?: SrcSetEntry[] | string
     /**
@@ -60,7 +61,7 @@
   const showPlaceholder = $derived(Boolean(placeholder) && pending)
   // The intrinsic pair applies only as a whole: with a single explicit
   // dimension, filling the other from the variant would skew the ratio.
-  const intrinsic = $derived(width === undefined && height === undefined && src !== undefined)
+  const intrinsic = $derived(width === undefined && height === undefined && typeof src === 'object' ? src : undefined)
 
   // The load or error event may have fired before hydration.
   $effect(() => {
@@ -85,8 +86,8 @@
 <img
   {...props}
   bind:this={ref}
-  width={intrinsic ? src?.width : width}
-  height={intrinsic ? src?.height : height}
+  width={intrinsic ? intrinsic.width : width}
+  height={intrinsic ? intrinsic.height : height}
   loading={priority ? 'eager' : loading ?? 'lazy'}
   decoding={decoding ?? 'async'}
   fetchpriority={priority ? 'high' : fetchpriority}
