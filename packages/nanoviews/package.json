@@ -1,7 +1,7 @@
 {
   "name": "@srcset/nanoviews",
   "type": "module",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "description": "Nanoviews components for responsive images: Picture and Image.",
   "author": {
     "name": "Dan Onoshko",
