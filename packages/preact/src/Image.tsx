@@ -67,6 +67,14 @@ export interface ImageProps extends Omit<ImgAttributes, 'src' | 'srcSet' | 'srcs
    * the `ref` prop to function components.
    */
   imgRef?: Ref<HTMLImageElement>
+  /**
+   * Set by the component until the image loads or fails.
+   */
+  'data-loading'?: never
+  /**
+   * Set by the component once the image failed to load.
+   */
+  'data-failed'?: never
 }
 
 /**
