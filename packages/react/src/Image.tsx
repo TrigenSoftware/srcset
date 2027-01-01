@@ -27,7 +27,7 @@ function applyRef<T>(ref: Ref<T> | undefined, node: T | null) {
   return undefined
 }
 
-export interface ImageProps extends Omit<ComponentProps<'img'>, 'src' | 'srcSet'> {
+export interface ImageProps extends Omit<ComponentProps<'img'>, 'src' | 'srcSet' | 'children'> {
   /**
    * Image variant for the `src` attribute and intrinsic size, or a plain url, which has no size.
    */

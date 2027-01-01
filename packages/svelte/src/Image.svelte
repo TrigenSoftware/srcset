@@ -2,7 +2,7 @@
   import type { HTMLImgAttributes } from 'svelte/elements'
   import type { SrcSetEntry } from '@srcset/runtime'
 
-  export interface ImageProps extends Omit<HTMLImgAttributes, 'src' | 'srcset'> {
+  export interface ImageProps extends Omit<HTMLImgAttributes, 'src' | 'srcset' | 'children'> {
     /**
      * Image variant for the `src` attribute and intrinsic size, or a plain url, which has no size.
      */

@@ -38,7 +38,7 @@ type ImgNameAttributes = 'alt' | 'title' | 'role' | 'aria-label' | 'aria-labelle
 
 type ImgAttributes = Omit<ComponentProps<'img'>, ImgNameAttributes> & Pick<AllHTMLAttributes<HTMLImageElement>, ImgNameAttributes>
 
-export interface ImageProps extends Omit<ImgAttributes, 'src' | 'srcSet' | 'srcset' | 'placeholder' | 'style' | 'ref' | 'fetchpriority'> {
+export interface ImageProps extends Omit<ImgAttributes, 'src' | 'srcSet' | 'srcset' | 'placeholder' | 'style' | 'ref' | 'fetchpriority' | 'children'> {
   /**
    * Image variant for the `src` attribute and intrinsic size, or a plain url, which has no size.
    */
