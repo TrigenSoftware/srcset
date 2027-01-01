@@ -26,6 +26,14 @@
      * The `<img>` element, bindable: `<Image bind:ref={element}/>`.
      */
     ref?: HTMLImageElement | null
+    /**
+     * Set by the component until the image loads or fails.
+     */
+    'data-loading'?: never
+    /**
+     * Set by the component once the image failed to load.
+     */
+    'data-failed'?: never
   }
 </script>
 
